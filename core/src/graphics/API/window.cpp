@@ -49,7 +49,6 @@ namespace API {
 			glfwSwapBuffers(m_window);
 			return;
 		case RenderAPI::Vulkan:
-			m_vkContext.swapBuffer(m_window);
 			return;
 		case RenderAPI::DirectX:
 			return;
@@ -117,21 +116,6 @@ namespace API {
 				LOG_FATAL("GLFW: failed to create window");
 				return false;
 			}
-
-			if (!m_vkContext.createVkInstance())
-				return false;
-			
-			if (!m_vkContext.createVkSurface(m_window))
-				return false;
-			
-			if (!m_vkContext.pickVkPhysicalDevice())
-				return false;
-			
-			if (!m_vkContext.createVkDevice())
-				return false;
-			
-			if (!m_vkContext.createSwapBuffer(m_window))
-				return false;
 
 			return true;
 

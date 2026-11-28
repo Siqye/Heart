@@ -34,7 +34,6 @@ namespace API {
 		bool m_keyboardArrayKeys[MAX_KEYS], m_mouseArrayButtons[MAX_MOUSE_BUTTONS];
 		RenderAPI m_renderAPI;
 
-		VulkanContext m_vkContext;
 
 	public:
 		Window(int width, int height, const char* title, RenderAPI api);

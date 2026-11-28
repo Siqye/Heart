@@ -350,5 +350,9 @@
     <None Include="src\shader\basic.vert" />
     <None Include="src\shader\basic3d.frag" />
     <None Include="src\shader\basic3d.vert" />
+    <None Include="src\shader\vulkan\basic.vert" />
+    <None Include="src\shader\vulkan\basic.frag" />
+    <None Include="src\shader\vulkan\basic3d.vert" />
+    <None Include="src\shader\vulkan\basic3d.frag" />
   </ItemGroup>
 </Project>
