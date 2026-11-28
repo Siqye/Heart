@@ -34,13 +34,14 @@ namespace API {
 		case RenderAPI::OpenGL:
 			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		case RenderAPI::Vulkan:
+
 			return;
 		case RenderAPI::DirectX:
 			return;
 		}
 	}
 
-	void Window::update() const
+	void Window::update()
 	{
 		switch (m_renderAPI) {
 		case RenderAPI::OpenGL: 

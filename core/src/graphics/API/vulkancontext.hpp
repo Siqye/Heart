@@ -50,11 +50,6 @@ namespace API {
 		bool pickVkPhysicalDevice();
 		bool createVkDevice();
 
-		bool createVkInstance();
-		bool createVkSurface(GLFWwindow* window);
-		bool pickVkPhysicalDevice();
-		bool createVkDevice();
-
 		bool createSwapBuffer(GLFWwindow* window);   // swapchain + command buffers + sync
 		bool swapBuffer(GLFWwindow* window);         // acquire -> record -> submit -> present
 
