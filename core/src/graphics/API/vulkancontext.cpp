@@ -10,12 +10,30 @@ namespace API {
                                       .engineVersion = VK_MAKE_VERSION(1, 0, 0),
                                       .apiVersion = vk::ApiVersion14 };
 
+		std::vector<char const*> requiredLayers;
+		if (enableValidationLayers)
+		{
+			requiredLayers.assign(validationLayers.begin(), validationLayers.end());
+		}
+
+		// Check if the required layers are supported by the Vulkan implementation.
+		auto layerProperties = context->enumerateInstanceLayerProperties();
+		auto unsupportedLayerIt = std::ranges::find_if(requiredLayers,
+			[&layerProperties](auto const& requiredLayer) {
+				return std::ranges::none_of(layerProperties,
+					[requiredLayer](auto const& layerProperty) { return strcmp(layerProperty.layerName, requiredLayer) == 0; });
+			});
+		if (unsupportedLayerIt != requiredLayers.end())
+		{
+			throw std::runtime_error("Required layer not supported: " + std::string(*unsupportedLayerIt));
+		}
+
 		// Get the required instance extensions from GLFW.
 		uint32_t glfwExtensionCount = 0;
 		auto     glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
 
 		// Check if the required GLFW extensions are supported by the Vulkan implementation.
-		auto extensionProperties = m_context->enumerateInstanceExtensionProperties();
+		auto extensionProperties = context->enumerateInstanceExtensionProperties();
 		for (uint32_t i = 0; i < glfwExtensionCount; ++i) {
 			if (std::ranges::none_of(extensionProperties,
 				[glfwExtension = glfwExtensions[i]](auto const& extensionProperty) { return strcmp(extensionProperty.extensionName, glfwExtension) == 0; }))
@@ -30,16 +48,59 @@ namespace API {
 			.ppEnabledExtensionNames = glfwExtensions };
 
 
-		m_instance = std::make_unique<vk::raii::Instance>(m_context, createInfo);
+		instance = std::make_unique<vk::raii::Instance>(context, createInfo);
     }
 
-    bool VulkanContext::initVulkan() {
+
+	bool VulkanContext::isDeviceSuitable() {
+		// Check if the physicalDevice supports the Vulkan 1.3 API version
+		bool supportsVulkan1_3 = physicalDevice->getProperties().apiVersion >= vk::ApiVersion13;
+
+		// Check if any of the queue families support graphics operations
+		auto queueFamilies = physicalDevice->getQueueFamilyProperties();
+		bool supportsGraphics = std::ranges::any_of(queueFamilies, [](auto const& qfp) { return !!(qfp.queueFlags & vk::QueueFlagBits::eGraphics); });
+
+		// Check if all required physicalDevice extensions are available
+		auto availableDeviceExtensions = physicalDevice->enumerateDeviceExtensionProperties();
+		bool supportsAllRequiredExtensions =
+			std::ranges::all_of(requiredDeviceExtension,
+				[&availableDeviceExtensions](auto const& requiredDeviceExtension) {
+					return std::ranges::any_of(availableDeviceExtensions,
+						[requiredDeviceExtension](auto const& availableDeviceExtension) { return strcmp(availableDeviceExtension.extensionName, requiredDeviceExtension) == 0; });
+				});
+
+		// Check if the physicalDevice supports the required features
+		auto features = physicalDevice->template getFeatures2<vk::PhysicalDeviceFeatures2,
+			vk::PhysicalDeviceVulkan11Features,
+			vk::PhysicalDeviceVulkan13Features,
+			vk::PhysicalDeviceExtendedDynamicStateFeaturesEXT>();
+		bool supportsRequiredFeatures = features.template get<vk::PhysicalDeviceVulkan11Features>().shaderDrawParameters &&
+			features.template get<vk::PhysicalDeviceVulkan13Features>().dynamicRendering &&
+			features.template get<vk::PhysicalDeviceExtendedDynamicStateFeaturesEXT>().extendedDynamicState;
+
+		// Return true if the physicalDevice meets all the criteria
+		return supportsVulkan1_3 && supportsGraphics && supportsAllRequiredExtensions && supportsRequiredFeatures;
+	}
+
+	void VulkanContext::pickPhysicalDevice() {
+		std::vector<vk::raii::PhysicalDevice> physicalDevices = instance->enumeratePhysicalDevices();
+		auto const                            devIter = std::ranges::find_if(physicalDevices, [&](auto const& physicalDevice) { return isDeviceSuitable(physicalDevice); });
+		if (devIter == physicalDevices.end())
+		{
+			throw std::runtime_error("failed to find a suitable GPU!");
+		}
+		physicalDevice = std::make_unique<vk::raii::PhysicalDevice>(*devIter);
+	}
+	
+	
+	bool VulkanContext::initVulkan() {
 		try {
 			initInstance();
+
 		} catch (const vk::SystemError& err) {
 			LOG_FATAL(std::string("Vulkan error: ") + err.what());
 			return false;
-		} catch (std::exception ex) {
+		} catch (const std::exception& ex) {
 			LOG_FATAL(std::string("Error: ") + ex.what());
 			return false;
 		}
@@ -47,6 +108,12 @@ namespace API {
 		return true;
     }
 
-    VulkanContext::~VulkanContext() {}
+
+
+    void VulkanContext::cleanup() {
+		
+	}
+
+
 
 } } }

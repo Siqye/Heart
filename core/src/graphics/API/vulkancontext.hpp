@@ -12,17 +12,30 @@ namespace heartCore { namespace graphics {
 namespace API {
 
 	struct VulkanContext {
-	
-		std::unique_ptr<vk::raii::Instance> m_instance;
-		std::unique_ptr<vk::raii::Context> m_context;
 
-		~VulkanContext();
+		std::unique_ptr<vk::raii::PhysicalDevice> physicalDevice;
+
+		std::vector<const char*> requiredDeviceExtension = { vk::KHRSwapchainExtensionName };
+	
+		std::unique_ptr<vk::raii::Instance> instance;
+		std::unique_ptr<vk::raii::Context> context;
+
+		void cleanup();
 
 		bool initVulkan();
-
 		// on failure throw exception
 		void initInstance();
+		bool isDeviceSuitable();
+		void pickPhysicalDevice();
 
+	
+	private:
+		const std::vector<char const*> validationLayers = { "VK_LAYER_KHRONOS_validation" };
+#ifdef NDEBUG
+		static constexpr bool enableValidationLayers = false;
+#else
+		static constexpr bool enableValidationLayers = true;
+#endif
 	};
 
 } } }
