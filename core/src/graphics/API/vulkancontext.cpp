@@ -37,12 +37,10 @@ namespace API {
 		try {
 			initInstance();
 		} catch (const vk::SystemError& err) {
-			std::string msg = std::to_string("Vulkan error: " + err.what());
-			LOG_FATAL(msg);
+			LOG_FATAL(std::string("Vulkan error: ") + err.what());
 			return false;
 		} catch (std::exception ex) {
-			std::string msg = std::to_string("Error: " + ex.what());
-			LOG_FATAL(msg);
+			LOG_FATAL(std::string("Error: ") + ex.what());
 			return false;
 		}
 		
