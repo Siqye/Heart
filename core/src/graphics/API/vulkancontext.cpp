@@ -52,16 +52,16 @@ namespace API {
     }
 
 
-	bool VulkanContext::isDeviceSuitable() {
+	bool VulkanContext::isDeviceSuitable(vk::raii::PhysicalDevice const& physicalDevice) {
 		// Check if the physicalDevice supports the Vulkan 1.3 API version
-		bool supportsVulkan1_3 = physicalDevice->getProperties().apiVersion >= vk::ApiVersion13;
+		bool supportsVulkan1_3 = physicalDevice.getProperties().apiVersion >= vk::ApiVersion13;
 
 		// Check if any of the queue families support graphics operations
-		auto queueFamilies = physicalDevice->getQueueFamilyProperties();
+		auto queueFamilies = physicalDevice.getQueueFamilyProperties();
 		bool supportsGraphics = std::ranges::any_of(queueFamilies, [](auto const& qfp) { return !!(qfp.queueFlags & vk::QueueFlagBits::eGraphics); });
 
 		// Check if all required physicalDevice extensions are available
-		auto availableDeviceExtensions = physicalDevice->enumerateDeviceExtensionProperties();
+		auto availableDeviceExtensions = physicalDevice.enumerateDeviceExtensionProperties();
 		bool supportsAllRequiredExtensions =
 			std::ranges::all_of(requiredDeviceExtension,
 				[&availableDeviceExtensions](auto const& requiredDeviceExtension) {
@@ -70,7 +70,7 @@ namespace API {
 				});
 
 		// Check if the physicalDevice supports the required features
-		auto features = physicalDevice->template getFeatures2<vk::PhysicalDeviceFeatures2,
+		auto features = physicalDevice.template getFeatures2<vk::PhysicalDeviceFeatures2,
 			vk::PhysicalDeviceVulkan11Features,
 			vk::PhysicalDeviceVulkan13Features,
 			vk::PhysicalDeviceExtendedDynamicStateFeaturesEXT>();

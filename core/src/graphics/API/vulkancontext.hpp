@@ -25,7 +25,7 @@ namespace API {
 		bool initVulkan();
 		// on failure throw exception
 		void initInstance();
-		bool isDeviceSuitable();
+		bool isDeviceSuitable(vk::raii::PhysicalDevice const& physicalDevice);
 		void pickPhysicalDevice();
 
 	
