@@ -19,6 +19,9 @@ namespace API {
 	
 		std::unique_ptr<vk::raii::Instance> instance;
 		std::unique_ptr<vk::raii::Context> context;
+		std::unique_ptr<vk::raii::Device> device;
+
+		std::unique_ptr<vk::raii::Queue> graphicsQueue;
 
 		void cleanup();
 
@@ -27,6 +30,7 @@ namespace API {
 		void initInstance();
 		bool isDeviceSuitable(vk::raii::PhysicalDevice const& physicalDevice);
 		void pickPhysicalDevice();
+		void createLogicalDevice();
 
 	
 	private:
