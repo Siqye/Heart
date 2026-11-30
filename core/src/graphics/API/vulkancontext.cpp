@@ -146,7 +146,13 @@ namespace API {
 
 
     void VulkanContext::cleanup() {
-		
+		physicalDevice.reset();
+
+		instance.reset();
+		context.reset();
+		device.reset();
+
+		graphicsQueue.reset();
 	}
 
 
