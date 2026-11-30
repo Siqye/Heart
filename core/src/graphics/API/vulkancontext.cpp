@@ -93,9 +93,12 @@ namespace API {
 	}
 	
 	
-	bool VulkanContext::initVulkan() {
+	bool VulkanContext::initVulkan(GLFWwindow* window) {
 		try {
 			initInstance();
+			createSurface(window);
+			pickPhysicalDevice();
+			createLogicalDevice();
 
 		} catch (const vk::SystemError& err) {
 			LOG_FATAL(std::string("Vulkan error: ") + err.what());
@@ -109,15 +112,24 @@ namespace API {
     }
 
 	void VulkanContext::createLogicalDevice() {
-
-		// find the index of the first queue family that supports graphics
 		std::vector<vk::QueueFamilyProperties> queueFamilyProperties = physicalDevice->getQueueFamilyProperties();
 
-		// get the first index into queueFamilyProperties which supports graphics
-		auto graphicsQueueFamilyProperty = std::ranges::find_if(queueFamilyProperties, [](auto const& qfp) { return (qfp.queueFlags & vk::QueueFlagBits::eGraphics) != static_cast<vk::QueueFlags>(0); });
-		assert(graphicsQueueFamilyProperty != queueFamilyProperties.end() && "No graphics queue family found!");
-
-		auto graphicsIndex = static_cast<uint32_t>(std::distance(queueFamilyProperties.begin(), graphicsQueueFamilyProperty));
+		// get the first index into queueFamilyProperties which supports both graphics and present
+		uint32_t queueIndex = ~0;
+		for (uint32_t qfpIndex = 0; qfpIndex < queueFamilyProperties.size(); qfpIndex++)
+		{
+			if ((queueFamilyProperties[qfpIndex].queueFlags & vk::QueueFlagBits::eGraphics) &&
+				physicalDevice->getSurfaceSupportKHR(qfpIndex, *surface))
+			{
+				// found a queue family that supports both graphics and present
+				queueIndex = qfpIndex;
+				break;
+			}
+		}
+		if (queueIndex == ~0)
+		{
+			throw std::runtime_error("Could not find a queue for graphics and present -> terminating");
+		}
 
 		// query for Vulkan 1.3 features
 		vk::StructureChain<vk::PhysicalDeviceFeatures2,
@@ -133,7 +145,7 @@ namespace API {
 
 		// create a Device
 		float                     queuePriority = 0.5f;
-		vk::DeviceQueueCreateInfo deviceQueueCreateInfo{ .queueFamilyIndex = graphicsIndex, .queueCount = 1, .pQueuePriorities = &queuePriority };
+		vk::DeviceQueueCreateInfo deviceQueueCreateInfo{ .queueFamilyIndex = queueIndex, .queueCount = 1, .pQueuePriorities = &queuePriority };
 		vk::DeviceCreateInfo      deviceCreateInfo{ .pNext = &featureChain.get<vk::PhysicalDeviceFeatures2>(),
 												   .queueCreateInfoCount = 1,
 												   .pQueueCreateInfos = &deviceQueueCreateInfo,
@@ -141,7 +153,15 @@ namespace API {
 												   .ppEnabledExtensionNames = requiredDeviceExtension.data() };
 
 		device = std::make_unique<vk::raii::Device>(physicalDevice, deviceCreateInfo);
-		graphicsQueue = std::make_unique<vk::raii::Queue>(device, graphicsIndex, 0);
+		graphicsQueue = std::make_unique<vk::raii::Queue>(device, queueIndex, 0);
+	}
+
+	void VulkanContext::createSurface(GLFWwindow* window) {
+		VkSurfaceKHR       _surface;
+		if (glfwCreateWindowSurface(**instance, window, nullptr, &_surface) != 0) {
+			throw std::runtime_error("failed to create window surface!");
+		}
+		surface = std::make_unique<vk::raii::SurfaceKHR>(instance, _surface);
 	}
 
 
