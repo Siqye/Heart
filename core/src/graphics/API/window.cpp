@@ -26,14 +26,8 @@ namespace heartCore { namespace graphics {
 
 	void Window::clear() const
 	{
-		switch (m_renderAPI) {
-		case RenderAPI::OpenGL:
-			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		case RenderAPI::Vulkan:
-			return;
-		case RenderAPI::DirectX:
-			return;
-		}
+		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		glClear(GL_COLOR_BUFFER_BIT);
 	}
 
 	void Window::update() const
@@ -119,4 +113,5 @@ namespace heartCore { namespace graphics {
 		win->m_mouseX = xpos;
 		win->m_mouseY = ypos;
 	}
-} } }
+	}
+} }
