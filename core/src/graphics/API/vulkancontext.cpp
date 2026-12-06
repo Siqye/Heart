@@ -164,6 +164,33 @@ namespace API {
 		surface = std::make_unique<vk::raii::SurfaceKHR>(instance, _surface);
 	}
 
+	void VulkanContext::createSwapChain(GLFWwindow* window) {
+		vk::SurfaceCapabilitiesKHR surfaceCapabilities = physicalDevice->getSurfaceCapabilitiesKHR(*surface);
+		swapChainExtent = chooseSwapExtent(surfaceCapabilities, window);
+		uint32_t minImageCount = chooseSwapMinImageCount(surfaceCapabilities);
+
+		std::vector<vk::SurfaceFormatKHR> availableFormats = physicalDevice->getSurfaceFormatsKHR(*surface);
+		swapChainSurfaceFormat = chooseSwapSurfaceFormat(availableFormats);
+
+		std::vector<vk::PresentModeKHR> availablePresentModes = physicalDevice->getSurfacePresentModesKHR(*surface);
+		vk::PresentModeKHR              presentMode = chooseSwapPresentMode(availablePresentModes);
+
+		vk::SwapchainCreateInfoKHR swapChainCreateInfo{ .surface = **surface,
+													   .minImageCount = minImageCount,
+													   .imageFormat = swapChainSurfaceFormat.format,
+													   .imageColorSpace = swapChainSurfaceFormat.colorSpace,
+													   .imageExtent = swapChainExtent,
+													   .imageArrayLayers = 1,
+													   .imageUsage = vk::ImageUsageFlagBits::eColorAttachment,
+													   .imageSharingMode = vk::SharingMode::eExclusive,
+													   .preTransform = surfaceCapabilities.currentTransform,
+													   .compositeAlpha = vk::CompositeAlphaFlagBitsKHR::eOpaque,
+													   .presentMode = presentMode,
+													   .clipped = true };
+
+		swapChain = std::make_unique<vk::raii::SwapchainKHR>(device, swapChainCreateInfo);
+		swapChainImages = swapChain->getImages();
+	}
 
     void VulkanContext::cleanup() {
 		physicalDevice.reset();
@@ -175,6 +202,61 @@ namespace API {
 		graphicsQueue.reset();
 	}
 
+	uint32_t VulkanContext::chooseSwapMinImageCount(vk::SurfaceCapabilitiesKHR const& surfaceCapabilities)
+	{
+		auto minImageCount = std::max(3u, surfaceCapabilities.minImageCount);//std::max(3u, surfaceCapabilities.minImageCount);
+		if ((0 < surfaceCapabilities.maxImageCount) && (surfaceCapabilities.maxImageCount < minImageCount))
+		{
+			minImageCount = surfaceCapabilities.maxImageCount;
+		}
+		return minImageCount;
+	}
+
+	vk::SurfaceFormatKHR VulkanContext::chooseSwapSurfaceFormat(std::vector<vk::SurfaceFormatKHR> const& availableFormats)
+	{
+		assert(!availableFormats.empty());
+		const auto formatIt = std::ranges::find_if(
+			availableFormats,
+			[](const auto& format) { return format.format == vk::Format::eB8G8R8A8Srgb && format.colorSpace == vk::ColorSpaceKHR::eSrgbNonlinear; });
+		return formatIt != availableFormats.end() ? *formatIt : availableFormats[0];
+	}
+
+	vk::PresentModeKHR VulkanContext::chooseSwapPresentMode(std::vector<vk::PresentModeKHR> const& availablePresentModes)
+	{
+		assert(std::ranges::any_of(availablePresentModes, [](auto presentMode) { return presentMode == vk::PresentModeKHR::eFifo; }));
+		return std::ranges::any_of(availablePresentModes,
+			[](const vk::PresentModeKHR value) { return vk::PresentModeKHR::eMailbox == value; }) ?
+			vk::PresentModeKHR::eMailbox :
+			vk::PresentModeKHR::eFifo;
+	}
+
+	vk::Extent2D VulkanContext::chooseSwapExtent(vk::SurfaceCapabilitiesKHR const& capabilities, GLFWwindow* window)
+	{
+		if (capabilities.currentExtent.width != std::numeric_limits<uint32_t>::max())
+		{
+			return capabilities.currentExtent;
+		}
+		int width, height;
+		glfwGetFramebufferSize(window, &width, &height);
+
+		return {
+			std::clamp<uint32_t>(width, capabilities.minImageExtent.width, capabilities.maxImageExtent.width),
+			std::clamp<uint32_t>(height, capabilities.minImageExtent.height, capabilities.maxImageExtent.height) };
+	}
+
+	std::vector<const char*> VulkanContext::getRequiredInstanceExtensions()
+	{
+		uint32_t glfwExtensionCount = 0;
+		auto     glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
+
+		std::vector extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
+		if (enableValidationLayers)
+		{
+			extensions.push_back(vk::EXTDebugUtilsExtensionName);
+		}
+
+		return extensions;
+	}
 
 
 } } }

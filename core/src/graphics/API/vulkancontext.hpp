@@ -8,7 +8,10 @@
 #include <stdexcept>
 #include <cstdlib>
 #include <memory>
+#include <assert.h>
+#include <cstring>
 #include <algorithm>
+#include <limits>
 
 namespace heartCore { namespace graphics {
 namespace API {
@@ -25,22 +28,39 @@ namespace API {
 
 		std::unique_ptr<vk::raii::Queue> graphicsQueue;
 
+		const std::vector<char const*> validationLayers = { "VK_LAYER_KHRONOS_validation" };
 		std::unique_ptr<vk::raii::SurfaceKHR> surface;
+
+		std::unique_ptr<vk::raii::SwapchainKHR> swapChain;
+		std::vector<vk::Image>           swapChainImages;
+		vk::SurfaceFormatKHR             swapChainSurfaceFormat;
+		vk::Extent2D                     swapChainExtent;
+		std::vector<vk::raii::ImageView> swapChainImageViews;
 
 		// catches exception from init methods
 		bool initVulkan(GLFWwindow* window);
 
 		void cleanup();
 
-		// on failure throw exception
+		// on fail throw exception
 		void initInstance();
 		bool isDeviceSuitable(vk::raii::PhysicalDevice const& physicalDevice);
 		void pickPhysicalDevice();
 		void createLogicalDevice();
 		void createSurface(GLFWwindow* window);
+		void createSwapChain(GLFWwindow* window);
+
+		static uint32_t chooseSwapMinImageCount(vk::SurfaceCapabilitiesKHR const& surfaceCapabilities);
+
+		static vk::SurfaceFormatKHR chooseSwapSurfaceFormat(std::vector<vk::SurfaceFormatKHR> const& availableFormats);
+
+		static vk::PresentModeKHR chooseSwapPresentMode(std::vector<vk::PresentModeKHR> const& availablePresentModes);
+
+		vk::Extent2D chooseSwapExtent(vk::SurfaceCapabilitiesKHR const& capabilities, GLFWwindow* window);
+
+		std::vector<const char*> getRequiredInstanceExtensions();
 	
 	private:
-		const std::vector<char const*> validationLayers = { "VK_LAYER_KHRONOS_validation" };
 #ifdef NDEBUG
 		static constexpr bool enableValidationLayers = false;
 #else

@@ -87,7 +87,6 @@ namespace API {
 			glfwSetMouseButtonCallback(m_window, mouse_button_callback);
 			glfwSetCursorPosCallback(m_window, cursor_position_callback);
 
-
 			glfwMakeContextCurrent(m_window);
 
 			if (glewInit() != GLEW_OK) {
@@ -106,7 +105,7 @@ namespace API {
 				LOG_FATAL("GLFW initialization error");
 				return false;
 			}
-			
+
 			glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 			glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
@@ -123,6 +122,7 @@ namespace API {
 			LOG_FATAL("DirectX rendering is not supported");
 			return false;
 		}
+		return false;
 		
 	}
 
