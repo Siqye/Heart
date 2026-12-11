@@ -70,7 +70,7 @@ namespace heartCore { namespace graphics {
 		if (!m_isPlaying || m_framesTC.empty() || m_duration == 0)
 			return;
 
-		if (m_deltaTimer.count<std::chrono::milliseconds>() >= m_duration) {
+		if (m_deltaTimer.elapsed(TimeUnit::Milliseconds) >= m_duration) {
 			m_deltaTimer.reset();
 			m_deltaTimer.start();
 			nextSprite(std::move(sprite));

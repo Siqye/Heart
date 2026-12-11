@@ -62,7 +62,7 @@ namespace heartCore {
 				return;
 
 			const auto frameDuration = m_duration / static_cast<unsigned long long>(m_frameCount);
-			if (frameDuration == 0 || m_deltaTimer.count<ms>() < frameDuration)
+			if (frameDuration == 0 || m_deltaTimer.elapsed(TimeUnit::Milliseconds) < frameDuration)
 				return;
 
 			m_deltaTimer.reset();

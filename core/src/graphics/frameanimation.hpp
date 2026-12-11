@@ -1,5 +1,5 @@
 #pragma once
-#include "../utils/cxxtimer.hpp"
+#include "../utils/timer.hpp"
 #include "API/staticsprite.hpp"
 #include "API/texture.hpp"
 #include "animation.hpp"

@@ -251,7 +251,7 @@
     <ClInclude Include="src\graphics\animation.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="src\utils\cxxtimer.hpp">
+    <ClInclude Include="src\utils\timer.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="src\logger\logger.hpp">

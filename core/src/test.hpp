@@ -1,6 +1,5 @@
 #pragma once
 #include "config.h"
-#include "utils/cxxtimer.hpp"
 #include "graphics/API/window.hpp"
 #include "graphics/API/sprite.hpp"
 #include "graphics/API/texture.hpp"
@@ -18,6 +17,7 @@
 #include "graphics/frameanimation.hpp"
 #include "graphics/atlasanimation.hpp"
 #include <memory>
+#include "utils/timer.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -46,7 +46,7 @@ namespace heartCore {
 		std::shared_ptr<Label> upsLabel;
 
 		Timer m_timer;
-		const unsigned long long FIXED_TIMESTEP = 1000000 / 60;
+		const unsigned long long FIXED_TIMESTEP = 1000 / 60;
 		Timer m_deltaTimer;
 
 		threads::JobSystem m_jobSystem;

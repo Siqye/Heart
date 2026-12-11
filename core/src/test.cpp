@@ -77,7 +77,7 @@ namespace heartCore {
 		m_deltaTimer.start();
 
 		while (m_window->close()) {
-			unsigned long long frameTime = static_cast<unsigned long long>(m_deltaTimer.count<us>());
+			double frameTime = m_deltaTimer.elapsed();
 			m_deltaTimer.reset();
 			m_deltaTimer.start();
 
@@ -98,7 +98,7 @@ namespace heartCore {
 			m_window->update();
 
 			fps++;
-			if (m_timer.count<std::chrono::seconds>() >= 1) {
+			if (m_timer.elapsed(TimeUnit::Seconds) >= 1) {
 				tick();
 				labelText = std::to_string(fps) + " fps";
 				fpsLabel->setText(labelText);

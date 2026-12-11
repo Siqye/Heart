@@ -1,7 +1,7 @@
 #pragma once
-#include "../utils/cxxtimer.hpp"
 #include "API/staticsprite.hpp"
 #include "../logger/logger.hpp"
+#include "../utils/timer.hpp"
 
 namespace heartCore { namespace graphics {
 	using namespace API;
