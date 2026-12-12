@@ -67,30 +67,18 @@ namespace heartCore {
 	}
 
 	void Game::play() {
-		int fps = 0;
-		std::string labelText;
 		m_timer.start();
 
-		constexpr unsigned long long MAX_FRAME_TIME = 250000;
-		unsigned long long accumulator = 0;
-
-		m_deltaTimer.start();
+		Accumulator accumulator(FIXED_TIMESTEP);
 
 		while (m_window->close()) {
-			double frameTime = m_deltaTimer.elapsed();
-			m_deltaTimer.reset();
-			m_deltaTimer.start();
 
-			if (frameTime > MAX_FRAME_TIME)
-				frameTime = MAX_FRAME_TIME;
-
-			accumulator += frameTime;
-
-			while (accumulator >= FIXED_TIMESTEP) {
+			if (accumulator.ready()) {
 				m_jobSystem.run([this]() {
 					update();
-					});
-				accumulator -= FIXED_TIMESTEP;
+				});
+				accumulator.reset();
+				accumulator.start();
 			}
 
 			m_window->clear();
@@ -100,8 +88,7 @@ namespace heartCore {
 			fps++;
 			if (m_timer.elapsed(TimeUnit::Seconds) >= 1) {
 				tick();
-				labelText = std::to_string(fps) + " fps";
-				fpsLabel->setText(labelText);
+				fpsLabel->setText(std::to_string(fps) + " fps");
 				fps = 0;
 				upsLabel->setText(std::to_string(ups) + " ups");
 				ups = 0;

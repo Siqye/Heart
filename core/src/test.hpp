@@ -17,7 +17,7 @@
 #include "graphics/frameanimation.hpp"
 #include "graphics/atlasanimation.hpp"
 #include <memory>
-#include "utils/timer.hpp"
+#include "utils/accumulatedTimer.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -43,6 +43,7 @@ namespace heartCore {
 		Entity2d m_player;
 		Entity2d m_huesos;
 		int ups;
+		int fps;
 		std::shared_ptr<Label> upsLabel;
 
 		Timer m_timer;

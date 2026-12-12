@@ -81,10 +81,9 @@ inline void heartCore::Timer::reset() {
 }
 
 inline double heartCore::Timer::elapsed(TimeUnit unit) {
-    LARGE_INTEGER now;
-    QueryPerformanceCounter(&now);
+    long long now = current_total_ticks();
     long double result = static_cast<long double> (
-        (now.QuadPart - m_start.QuadPart) * static_cast<long double>(unit) / (long double)m_frequency.QuadPart
+        (now - m_start.QuadPart) * static_cast<long double>(unit) / (long double)m_frequency.QuadPart
     );
 
     return result;
