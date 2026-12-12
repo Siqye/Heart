@@ -41,7 +41,7 @@ namespace heartCore {
 }
 
 inline heartCore::Timer::Timer() 
-    : m_paused(false), m_accumuleted(0)
+    : m_paused(true), m_accumuleted(0)
 {
     QueryPerformanceFrequency(&m_frequency);
     if (m_frequency.QuadPart <= 0) {
@@ -78,12 +78,15 @@ inline void heartCore::Timer::stop() {
 
 inline void heartCore::Timer::reset() {
     m_accumuleted = 0;
+    if (!m_paused) {
+        QueryPerformanceCounter(&m_start);
+    }
 }
 
 inline double heartCore::Timer::elapsed(TimeUnit unit) {
     long long now = current_total_ticks();
     long double result = static_cast<long double> (
-        (now - m_start.QuadPart) * static_cast<long double>(unit) / (long double)m_frequency.QuadPart
+        now * static_cast<long double>(unit) / (long double)m_frequency.QuadPart
     );
 
     return result;

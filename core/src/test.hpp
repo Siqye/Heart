@@ -42,8 +42,8 @@ namespace heartCore {
 
 		Entity2d m_player;
 		Entity2d m_huesos;
-		int ups;
-		int fps;
+		int ups = 0;
+		int fps = 0;
 		std::shared_ptr<Label> upsLabel;
 
 		Timer m_timer;

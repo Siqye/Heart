@@ -19,5 +19,5 @@ inline heartCore::Accumulator::Accumulator(double time, TimeUnit unit)
 {}
 
 inline bool heartCore::Accumulator::ready() {
-	return m_period >= elapsed(m_unit);
+	return elapsed(m_unit) >= m_period;
 }
