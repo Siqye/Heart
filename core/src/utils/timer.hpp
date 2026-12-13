@@ -90,7 +90,6 @@ inline double heartCore::Timer::elapsed(TimeUnit unit) {
     );
 
     return result;
-
 }
 
 inline long long heartCore::Timer::current_total_ticks() const {
