@@ -2,14 +2,24 @@
 #include <glew.h>
 #include <glfw3.h>
 #include <iostream>
+#include "guicontext.hpp"
 
 #define MAX_KEYS 1024
 #define MAX_MOUSE_BUTTONS 32
-//
+
 namespace heartCore { namespace graphics {
 	namespace API {
 	class Window
 	{
+	private:
+		bool m_closed;
+		int m_width, m_height;
+		double m_mouseX, m_mouseY;
+		const char* m_title;
+		bool m_keyboardArrayKeys[MAX_KEYS], m_mouseArrayButtons[MAX_MOUSE_BUTTONS];
+		GLFWwindow* m_window;
+		GUIContext m_guiContext;
+
 	public:
 		Window(int width, int height, const char* title);
 		~Window();
@@ -25,14 +35,7 @@ namespace heartCore { namespace graphics {
 		static void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
 		static void cursor_position_callback(GLFWwindow* window, double xpos, double ypos);
 		bool init();
-		
 
-		bool m_closed;
-		int m_width, m_height;
-		double m_mouseX, m_mouseY;
-		const char* m_title;
-		bool m_keyboardArrayKeys[MAX_KEYS], m_mouseArrayButtons[MAX_MOUSE_BUTTONS];
-		GLFWwindow* m_window;
 	};
 	}
 } }

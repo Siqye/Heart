@@ -143,6 +143,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\graphics\API\guicontext.cpp" />
     <ClCompile Include="src\graphics\API\guielement.cpp" />
     <ClCompile Include="src\graphics\atlasanimation.cpp" />
     <ClCompile Include="src\graphics\frameanimation.cpp" />

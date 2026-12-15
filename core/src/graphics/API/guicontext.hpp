@@ -11,9 +11,13 @@ namespace API {
 		std::vector<std::shared_ptr<GUIElement>> m_elements;
 	public:
 		GUIContext(maths::mat4 projectionMatrix);
-
+		GUIContext(const GUIContext&) = default;
+		GUIContext(GUIContext&&) = default;
+		~GUIContext() = default;
 
 		void update();
+		void throwMouseClick(double& x, double& y, int keycode);
+		void throwButtonClick(int keycode);
 	};
 
 } } }

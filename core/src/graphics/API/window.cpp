@@ -5,7 +5,7 @@ namespace heartCore { namespace graphics {
 	namespace API {
 
 	Window::Window(int width, int height, const char* title) 
-		: m_width(width), m_height(height), m_title(title)
+		: m_width(width), m_height(height), m_title(title), m_guiContext(maths::mat4::orthographic(0,800,0,600,10,0))
 	{
 		m_closed = !init();
 		m_mouseX = 0.0;
@@ -84,6 +84,7 @@ namespace heartCore { namespace graphics {
 	{
 		Window* win = (Window*)glfwGetWindowUserPointer(window);
 		win->m_keyboardArrayKeys[key] = action != GLFW_RELEASE;
+		win->m_guiContext.throwButtonClick(key);
 		
 	}
 
@@ -91,7 +92,7 @@ namespace heartCore { namespace graphics {
 	{
 		Window* win = (Window*)glfwGetWindowUserPointer(window);
 		win->m_mouseArrayButtons[button] = action != GLFW_RELEASE;
-		
+		win->m_guiContext.throwMouseClick(m_mouseX, m_mouseY, button);
 	}
 
 	bool Window::isKeyPressed(int keycode) const {
