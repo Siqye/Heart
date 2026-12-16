@@ -32,4 +32,8 @@ namespace API {
 		}
 	}
 
+	void GUIContext::add(std::shared_ptr<GUIElement> element) {
+		m_elements.push_back(element);
+	}
+
 } } }

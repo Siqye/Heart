@@ -5,7 +5,7 @@ namespace heartCore { namespace graphics {
 	namespace API {
 
 	Window::Window(int width, int height, const char* title) 
-		: m_width(width), m_height(height), m_title(title), m_guiContext(maths::mat4::orthographic(0,800,0,600,10,0))
+		: m_width(width), m_height(height), m_title(title), m_guiContext(maths::mat4::orthographic(0, m_width,0, height,10,0))
 	{
 		m_closed = !init();
 		m_mouseX = 0.0;
@@ -26,8 +26,8 @@ namespace heartCore { namespace graphics {
 
 	void Window::clear() const
 	{
-		//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		glClear(GL_COLOR_BUFFER_BIT);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+		//glClear(GL_COLOR_BUFFER_BIT);
 	}
 
 	void Window::update() const
@@ -35,6 +35,10 @@ namespace heartCore { namespace graphics {
 		glViewport(0, 0, m_width, m_height);
 		glfwSwapBuffers(m_window);
 		glfwPollEvents();
+	}
+
+	void Window::addGuiElement(std::shared_ptr<GUIElement> element) {
+		m_guiContext.add(element);
 	}
 
 	bool Window::close()

@@ -18,6 +18,8 @@ namespace API {
 		void update();
 		void throwMouseClick(double& x, double& y, int keycode);
 		void throwButtonClick(int keycode);
+
+		void add(std::shared_ptr<GUIElement> element);
 	};
 
 } } }

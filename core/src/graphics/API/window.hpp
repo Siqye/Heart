@@ -3,6 +3,7 @@
 #include <glfw3.h>
 #include <iostream>
 #include "guicontext.hpp"
+#include "guielement.hpp"
 
 #define MAX_KEYS 1024
 #define MAX_MOUSE_BUTTONS 32
@@ -29,6 +30,7 @@ namespace heartCore { namespace graphics {
 		bool isKeyPressed(int keycode) const;
 		bool isMouseButtonPressed(int button) const;
 		void getMousePosition(double& x, double& y) const;
+		void addGuiElement(std::shared_ptr<GUIElement> element);
 
 	private:
 		static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
