@@ -17,13 +17,19 @@ namespace API {
 
 			if (position.x < x && position.x > x &&
 				max.y < y && max.y > y) {
-				m_elements[i]->onClick(true);
+				m_elements[i]->onClick();
+				return;
 			}
 		}
 	}
 	
 	void GUIContext::throwButtonClick(int keycode) {
-		
+		for (int i = 0; i < m_elements.size(); i++) {
+			if (m_elements[i]->getShortcut() == keycode) {
+				m_elements[i]->onClick();
+				return;
+			}
+		}
 	}
 
 } } }

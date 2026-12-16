@@ -17,9 +17,7 @@ namespace API {
 	public:
 		GUIElement(std::shared_ptr<StaticSprite> guiSprite);
 
-		virtual void onClick(bool) {}
-		virtual void onChangeD(bool) {}
-		virtual void onChangeA(float) {}
+		virtual void onClick() {}
 
 		inline const int& getShortcut() { return m_shortcut; }
 		inline const maths::vec2& getPosition() { return m_min; }
