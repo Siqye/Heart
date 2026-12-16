@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 #include "config.h"
 #include "graphics/API/window.hpp"
 #include "graphics/API/sprite.hpp"
@@ -18,6 +19,8 @@
 #include "graphics/atlasanimation.hpp"
 #include <memory>
 #include "utils/accumulatedTimer.hpp"
+#include "graphics/layers/uilayer.hpp"
+#include "graphics/gui/button.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -31,8 +34,11 @@ namespace heartCore {
 		std::unique_ptr<Window> m_window;
 		std::shared_ptr<Shader> m_shader;
 		LevelLayer m_mainGameLayer;
+		UILayer m_uiLayer;
 		ColideManager2d m_physManager;
 		std::shared_ptr<Label> fpsLabel;
+
+		std::shared_ptr<Sprite> m_buttonSprite;
 
 		std::shared_ptr<Sprite> m_playerSprite;
 		std::shared_ptr<Sprite> m_huesosSprite;

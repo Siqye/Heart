@@ -96,7 +96,11 @@ namespace heartCore { namespace graphics {
 	{
 		Window* win = (Window*)glfwGetWindowUserPointer(window);
 		win->m_mouseArrayButtons[button] = action != GLFW_RELEASE;
-		win->m_guiContext.throwMouseClick(m_mouseX, m_mouseY, button);
+		if (button = GLFW_MOUSE_BUTTON_1) {
+			double x, y;
+			win->getMousePosition(x, y);
+			win->m_guiContext.throwMouseClick(x, y, button);
+		}
 	}
 
 	bool Window::isKeyPressed(int keycode) const {

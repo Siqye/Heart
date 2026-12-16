@@ -18,7 +18,8 @@ namespace heartCore {
 		m_player(m_playerSprite, m_playerBox),
 		fpsLabel(std::make_shared<Label>("0 fps", 10, 0.1f, 29.0f, maths::vec4(1, 1, 1, 1), "RobotoMono.ttf")),
 		upsLabel(std::make_shared<Label>("0 ups", 10, 0.1f, 28.0f, maths::vec4(1, 1, 1, 1), "RobotoMono.ttf")),
-		m_huesos(m_huesosSprite, m_huesosBox)
+		m_huesos(m_huesosSprite, m_huesosBox),
+		m_buttonSprite(std::make_shared<Sprite>(1.0, 1.0, 200.0, 200.0, std::make_shared<Texture>("test/test2.png")))
 	{
 
 		auto anim = std::make_shared<AtlasAnimation>(std::vector<maths::vec2>{
@@ -30,6 +31,14 @@ namespace heartCore {
 		m_mainGameLayer.add(fpsLabel);
 		m_mainGameLayer.add(m_huesosSprite);
 		m_mainGameLayer.add(upsLabel);
+
+		;
+
+		std::shared_ptr<Button> button = std::make_shared<Button>(m_buttonSprite, []() { std::cout << "Button is pressed!\n"; });
+
+		m_window->addGuiElement(button);
+
+		m_uiLayer.add(m_buttonSprite);
 
 		LOG_INFO("Engine succefuly started!");
 	}
@@ -64,6 +73,7 @@ namespace heartCore {
 	// unlimited per secondw
 	void Game::render() {
 		m_mainGameLayer.render();
+		m_uiLayer.render();
 	}
 
 	void Game::play() {
