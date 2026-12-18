@@ -21,13 +21,9 @@
 #include "utils/accumulatedTimer.hpp"
 #include "graphics/layers/uilayer.hpp"
 #include "graphics/gui/button.hpp"
-<<<<<<< Updated upstream
 #include "graphics/gui/toggle.hpp"
 #include "graphics/gui/slider.hpp"
 #include "audio/speaker.hpp"
-=======
-#include 
->>>>>>> Stashed changes
 
 using namespace heartCore;
 using namespace graphics;
