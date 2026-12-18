@@ -20,10 +20,12 @@ namespace heartCore { namespace maths {
 	template <typename Number>
 	Number pow(Number* number, int power);
 
+
 	// utils
 	float toRadians(float degrees);
 	float toAngles(float radians);
 
+	float map(float inMin, float inMax, float outMin, float outMax, float num);
 	int ceil(float number);
 	int floor(float number);
 	int round(float number);

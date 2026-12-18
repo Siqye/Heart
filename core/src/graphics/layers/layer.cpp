@@ -6,6 +6,7 @@ namespace heartCore {namespace graphics {
 	Layer::Layer(std::shared_ptr<Shader> shader, std::shared_ptr<Renderer2D> renderer, maths::mat4 projectionMatrix)
 		: m_shader(shader), m_renderer(renderer), m_projectionMatrix(projectionMatrix)
 	{
+		// TODO: add to log
 		if (!m_shader || !m_renderer)
 			throw std::invalid_argument("Layer requires a shader and renderer");
 		shader->bind();

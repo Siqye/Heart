@@ -148,6 +148,8 @@
     <ClCompile Include="src\graphics\atlasanimation.cpp" />
     <ClCompile Include="src\graphics\frameanimation.cpp" />
     <ClCompile Include="src\graphics\gui\button.cpp" />
+    <ClCompile Include="src\graphics\gui\slider.cpp" />
+    <ClCompile Include="src\graphics\gui\toggle.cpp" />
     <ClCompile Include="src\graphics\layers\uilayer.cpp" />
     <ClCompile Include="src\logger\logger.cpp" />
     <ClCompile Include="src\test.cpp" />

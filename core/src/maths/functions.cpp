@@ -19,6 +19,10 @@ namespace heartCore {namespace maths {
 		return tan(toRadians(degrees) + (M_PI / 4)); // same tan but also offset 90 degreeses
 	}
 
+	float map(float inMin, float inMax, float outMin, float outMax, float num) {
+		return outMin + (num - inMin) / (inMax - inMin) * (outMax - outMin);
+	}
+
 	float asin(float angle) {
 		return 1 / sin(angle);
 	}
