@@ -1,3 +1,4 @@
+#pragma once
 #include "soundfile.hpp"
 
 namespace heartCore { namespace audio {

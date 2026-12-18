@@ -23,6 +23,7 @@
 #include "graphics/gui/button.hpp"
 #include "graphics/gui/toggle.hpp"
 #include "graphics/gui/slider.hpp"
+#include "audio/speaker.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -40,6 +41,10 @@ namespace heartCore {
 		std::shared_ptr<Label> fpsLabel;
 
 		std::shared_ptr<Sprite> m_buttonSprite;
+
+		Speaker m_speaker;
+
+		std::shared_ptr<Sound> m_winSound;
 
 		int ups = 0;
 		int fps = 0;

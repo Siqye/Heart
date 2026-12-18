@@ -1,5 +1,6 @@
 #include "test.hpp"
 #include "logger/logger.hpp"
+#include "audio/wavfile.hpp"
 
 namespace heartCore {
 	Game::Game(int windowWidth, int windowHeight, const char* windowTitle)
@@ -9,18 +10,19 @@ namespace heartCore {
 		m_mainGameLayer(m_shader),
 		fpsLabel(std::make_shared<Label>("0 fps", 10, 0.1f, 29.0f, maths::vec4(1, 1, 1, 1), "RobotoMono.ttf")),
 		upsLabel(std::make_shared<Label>("0 ups", 10, 0.1f, 28.0f, maths::vec4(1, 1, 1, 1), "RobotoMono.ttf")),
-		m_buttonSprite(std::make_shared<Sprite>(1.0, 1.0, 200.0, 200.0, std::make_shared<Texture>("test/test2.png")))
+		m_buttonSprite(std::make_shared<Sprite>(30, 30, 200, 120, std::make_shared<Texture>("test/buttonTest.png"))),
+		m_winSound(std::make_shared<Sound>(new audio::WAVData("test/win.wav")))
 	{
 		m_mainGameLayer.add(fpsLabel);
 		m_mainGameLayer.add(upsLabel);
 
-		std::shared_ptr<Sprite> sliderPanel = std::make_shared<Sprite>(400, 200, 300, 100, std::make_shared<Texture>("test/test2.png"));
-		std::shared_ptr<Sprite> sliderSlider = std::make_shared<Sprite>(400, 200, 50, 100, std::make_shared<Texture>("test/test4.png"));
+		std::shared_ptr<Sprite> sliderPanel = std::make_shared<Sprite>(400, 225, 300, 50, std::make_shared<Texture>("test/panelTest.png"));
+		std::shared_ptr<Sprite> sliderSlider = std::make_shared<Sprite>(400, 200, 50, 100, std::make_shared<Texture>("test/sliderTest.png"));
 
-		std::shared_ptr<Sprite> falseToggleStateSprite = std::make_shared<Sprite>(200, 300, 100, 100, std::make_shared<Texture>("test/test1.png"));
-		std::shared_ptr<Texture> trueToggleStateTexture = std::make_shared<Texture>("test/test3.png");
+		std::shared_ptr<Sprite> falseToggleStateSprite = std::make_shared<Sprite>(200, 300, 100, 100, std::make_shared<Texture>("test/checkBoxFalse.png"));
+		std::shared_ptr<Texture> trueToggleStateTexture = std::make_shared<Texture>("test/checkBoxTrue.png");
 
-		std::shared_ptr<Button> button = std::make_shared<Button>(m_buttonSprite, []() { std::cout << "Button is pressed!\n"; });
+		std::shared_ptr<Button> button = std::make_shared<Button>(m_buttonSprite, [this]() { m_winSound->Play(0,0,0); });
 		std::shared_ptr<Toggle> toggle = std::make_shared <Toggle>(falseToggleStateSprite, trueToggleStateTexture);
 
 		auto slider = std::make_shared<Slider>(sliderPanel, sliderSlider, 0, 20);

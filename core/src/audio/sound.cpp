@@ -30,6 +30,7 @@ namespace heartCore { namespace audio {
 	Sound::~Sound() {
         alDeleteBuffers(1, &m_buffer);
         alDeleteSources(1, &m_source);
+        delete m_soundData;
 	}
 
     void Sound::Play(bool looping, float x, float y, float z) {
