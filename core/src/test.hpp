@@ -21,6 +21,9 @@
 #include "utils/accumulatedTimer.hpp"
 #include "graphics/layers/uilayer.hpp"
 #include "graphics/gui/button.hpp"
+#include "graphics/gui/toggle.hpp"
+#include "graphics/gui/slider.hpp"
+#include "audio/speaker.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -35,19 +38,14 @@ namespace heartCore {
 		std::shared_ptr<Shader> m_shader;
 		LevelLayer m_mainGameLayer;
 		UILayer m_uiLayer;
-		ColideManager2d m_physManager;
 		std::shared_ptr<Label> fpsLabel;
 
 		std::shared_ptr<Sprite> m_buttonSprite;
 
-		std::shared_ptr<Sprite> m_playerSprite;
-		std::shared_ptr<Sprite> m_huesosSprite;
+		Speaker m_speaker;
 
-		std::shared_ptr<ColideBox2d> m_huesosBox;
-		std::shared_ptr<ColideBox2d> m_playerBox;
+		std::shared_ptr<Sound> m_winSound;
 
-		Entity2d m_player;
-		Entity2d m_huesos;
 		int ups = 0;
 		int fps = 0;
 		std::shared_ptr<Label> upsLabel;
