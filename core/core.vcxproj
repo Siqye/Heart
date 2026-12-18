@@ -254,6 +254,14 @@
     <ClInclude Include="src\utils\sound_data_reader.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="test\buttonTest.png" />
+    <Image Include="test\checkBoxFalse.png" />
+    <Image Include="test\checkBoxTrue.png" />
+    <Image Include="test\human_idle_test.png" />
+    <Image Include="test\human_walk_animation_test.png" />
+    <Image Include="test\panelTest.png" />
+    <Image Include="test\sliderTest.png" />
+    <Image Include="test\some.png" />
     <Image Include="test\test.png" />
     <Image Include="test\test1.png" />
     <Image Include="test\test2.png" />
@@ -266,10 +274,6 @@
     <Font Include="test\fonts\RobotoMono.ttf" />
   </ItemGroup>
   <ItemGroup>
-    <Media Include="radecky.wav" />
-    <Media Include="sound.wav" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="ext\shader\basic.frag" />
     <None Include="ext\shader\basic.vert" />
     <None Include="ext\shader\basic3d.frag" />
@@ -278,6 +282,9 @@
     <None Include="src\shader\basic.vert" />
     <None Include="src\shader\basic3d.frag" />
     <None Include="src\shader\basic3d.vert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="test\win.wav" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
