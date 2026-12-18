@@ -6,6 +6,7 @@ namespace heartCore { namespace graphics {
 	{ }
 
 	void Button::onClick() {
+//		std::cout << "button is clicked!\n";
 		m_job();
 	}
 } }

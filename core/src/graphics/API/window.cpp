@@ -86,21 +86,23 @@ namespace heartCore { namespace graphics {
 
 	void Window::key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
 	{
+		if (key < 0 || key >= MAX_KEYS) return;
+
 		Window* win = (Window*)glfwGetWindowUserPointer(window);
 		win->m_keyboardArrayKeys[key] = action != GLFW_RELEASE;
-		win->m_guiContext.throwButtonClick(key);
-		
+		if (action == GLFW_PRESS)
+			win->m_guiContext.throwButtonClick(key);
 	}
 
 	void Window::mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 	{
 		Window* win = (Window*)glfwGetWindowUserPointer(window);
 		win->m_mouseArrayButtons[button] = action != GLFW_RELEASE;
-		if (button = GLFW_MOUSE_BUTTON_1) {
-			double x, y;
-			win->getMousePosition(x, y);
-			win->m_guiContext.throwMouseClick(x, y, button);
-		}
+		if (button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS) return;
+
+		double x, y;
+		glfwGetCursorPos(window, &x, &y);
+		win->m_guiContext.throwMouseClick(x, y, button);
 	}
 
 	bool Window::isKeyPressed(int keycode) const {

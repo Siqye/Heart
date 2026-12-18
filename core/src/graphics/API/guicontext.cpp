@@ -1,4 +1,3 @@
-#pragma once
 #include "guicontext.hpp"
 
 namespace heartCore { namespace graphics { 
@@ -13,10 +12,10 @@ namespace API {
 	void GUIContext::throwMouseClick(double& x, double& y, int keycode) {
 		for (int i = 0; i < m_elements.size(); i++) {
 			const maths::vec2& position = m_elements[i]->getPosition();
-			const maths::vec2& max = m_elements[i]->getMax();
+			const maths::vec2 max = m_elements[i]->getMax();
 
-			if (position.x < x && position.x > x &&
-				max.y < y && max.y > y) {
+			if (position.x <= x && x < max.x &&
+				position.y <= y && y < max.y) {
 				m_elements[i]->onClick();
 				return;
 			}

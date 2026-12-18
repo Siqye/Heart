@@ -12,7 +12,8 @@ namespace heartCore { namespace audio {
             return AL_FORMAT_STEREO16;
     }
 
-	Sound::Sound(SoundData* data)
+	Sound::Sound(
+        SoundData* data)
         : m_soundData(data)
     {
         const uint16& channels = data->getChannels();
