@@ -14,17 +14,25 @@ namespace heartCore {
 		m_mainGameLayer.add(fpsLabel);
 		m_mainGameLayer.add(upsLabel);
 
+		std::shared_ptr<Sprite> sliderPanel = std::make_shared<Sprite>(400, 200, 300, 100, std::make_shared<Texture>("test/test2.png"));
+		std::shared_ptr<Sprite> sliderSlider = std::make_shared<Sprite>(400, 200, 50, 100, std::make_shared<Texture>("test/test4.png"));
+
 		std::shared_ptr<Sprite> falseToggleStateSprite = std::make_shared<Sprite>(200, 300, 100, 100, std::make_shared<Texture>("test/test1.png"));
 		std::shared_ptr<Texture> trueToggleStateTexture = std::make_shared<Texture>("test/test3.png");
 
 		std::shared_ptr<Button> button = std::make_shared<Button>(m_buttonSprite, []() { std::cout << "Button is pressed!\n"; });
 		std::shared_ptr<Toggle> toggle = std::make_shared <Toggle>(falseToggleStateSprite, trueToggleStateTexture);
 
+		auto slider = std::make_shared<Slider>(sliderPanel, sliderSlider, 0, 20);
+
 		m_window->addGuiElement(button);
 		m_window->addGuiElement(toggle);
+		m_window->addGuiElement(slider);
 
 		m_uiLayer.add(m_buttonSprite);
 		m_uiLayer.add(toggle->getSpritePTR());
+		m_uiLayer.add(sliderPanel);
+		m_uiLayer.add(sliderSlider);
 
 		LOG_INFO("Engine succefuly started!");
 	}

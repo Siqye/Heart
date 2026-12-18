@@ -10,6 +10,7 @@ namespace API {
 	class GUIElement {
 	protected:
 		std::shared_ptr<StaticSprite> m_sprite;
+		double m_X, m_Y;
 	private:
 		int m_shortcut = -1;
 
@@ -19,6 +20,8 @@ namespace API {
 		virtual void onClick() {
 			std::cout << "guiElement clicked!\n";
 		}
+
+		void claimClickData(double x, double y);
 
 		inline const int& getShortcut() { return m_shortcut; }
 		inline const maths::vec2& getPosition() const { return m_sprite->getPosition(); }

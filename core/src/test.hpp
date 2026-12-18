@@ -22,6 +22,7 @@
 #include "graphics/layers/uilayer.hpp"
 #include "graphics/gui/button.hpp"
 #include "graphics/gui/toggle.hpp"
+#include "graphics/gui/slider.hpp"
 
 using namespace heartCore;
 using namespace graphics;

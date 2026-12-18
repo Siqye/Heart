@@ -16,6 +16,7 @@ namespace API {
 
 			if (position.x <= x && x < max.x &&
 				position.y <= y && y < max.y) {
+				m_elements[i]->claimClickData(x, y);
 				m_elements[i]->onClick();
 				return;
 			}
