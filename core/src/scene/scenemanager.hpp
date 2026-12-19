@@ -4,15 +4,25 @@
 
 namespace heartCore {
 
+	enum class SceneType {
+		Menu,
+		Game,
+		Pause
+	};
+
 	class SceneManager {
 	private:
-		std::deque<Scene2d> sceneQueue;
-		std::unique_ptr<Scene2d> m_current;
+		Scene2d* m_current;
+		graphics::API::Window& m_window;
 	public:
 		SceneManager(graphics::API::Window& window);
 
-		void requestSwitch(factory);
+		void requestSwitch(Scene2d* scene);
 		void applyPendingSwitch();
+
+		void update();
+		void render();
+		void tick();
 	};
 
 }

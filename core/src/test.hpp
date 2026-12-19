@@ -23,7 +23,9 @@
 #include "graphics/gui/button.hpp"
 #include "graphics/gui/toggle.hpp"
 #include "graphics/gui/slider.hpp"
-#include "audio/speaker.hpp"
+#include "scene/scenemanager.hpp"
+#include "scene/menuscene2d.hpp"
+#include "scene/demoscene.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -34,22 +36,15 @@ using namespace physics;
 namespace heartCore {
 	class Game {
 	private:
-		std::shared_ptr<Window> m_window;
-		std::shared_ptr<Shader> m_shader;
-		LevelLayer m_mainGameLayer;
-		UILayer m_uiLayer;
-		std::shared_ptr<Label> fpsLabel;
+		Window m_window;
 
-		std::shared_ptr<Sprite> m_buttonSprite;
-
-		Speaker m_speaker;
-
-		std::shared_ptr<Sound> m_winSound;
+		SceneManager m_sceneManager;
+		std::unique_ptr<MenuScene> m_menuScene;
+		std::unique_ptr<DemoScene> m_demoScene;
 
 		int ups = 0;
 		int fps = 0;
-		std::shared_ptr<Label> upsLabel;
-
+		
 		Timer m_timer;
 		const unsigned long long FIXED_TIMESTEP = 1000 / 60;
 		Timer m_deltaTimer;
