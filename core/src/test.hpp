@@ -34,7 +34,7 @@ using namespace physics;
 namespace heartCore {
 	class Game {
 	private:
-		std::unique_ptr<Window> m_window;
+		std::shared_ptr<Window> m_window;
 		std::shared_ptr<Shader> m_shader;
 		LevelLayer m_mainGameLayer;
 		UILayer m_uiLayer;

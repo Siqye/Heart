@@ -5,7 +5,7 @@
 namespace heartCore {
 	Game::Game(int windowWidth, int windowHeight, const char* windowTitle)
 		:
-		m_window(std::make_unique<Window>(windowWidth, windowHeight, windowTitle)),
+		m_window(std::make_shared<Window>(windowWidth, windowHeight, windowTitle)),
 		m_shader(std::make_shared<Shader>("src/shader/basic.vert", "src/shader/basic.frag")),
 		m_mainGameLayer(m_shader),
 		fpsLabel(std::make_shared<Label>("0 fps", 10, 0.1f, 29.0f, maths::vec4(1, 1, 1, 1), "RobotoMono.ttf")),

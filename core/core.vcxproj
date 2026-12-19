@@ -180,7 +180,6 @@
     <ClCompile Include="src\physics\physlayer.cpp" />
     <ClCompile Include="src\scene\camera2d.cpp" />
     <ClCompile Include="src\scene\entity2d.cpp" />
-    <ClCompile Include="src\scene\gamescene2d.cpp" />
     <ClCompile Include="src\scene\player2d.cpp" />
     <ClCompile Include="src\scene\scene2d.cpp" />
     <ClCompile Include="src\thread\jobsystem.cpp" />
@@ -211,6 +210,7 @@
     <ClInclude Include="src\graphics\gui\toggle.hpp" />
     <ClInclude Include="src\graphics\layers\uilayer.hpp" />
     <ClInclude Include="src\logger\logger.hpp" />
+    <ClInclude Include="src\scene\scenemanager.hpp" />
     <ClInclude Include="src\test.hpp" />
     <ClInclude Include="src\graphics\API\fontmanager.hpp" />
     <ClInclude Include="src\graphics\API\font.hpp" />
@@ -241,7 +241,6 @@
     <ClInclude Include="src\physics\physlayer.hpp" />
     <ClInclude Include="src\scene\camera2d.hpp" />
     <ClInclude Include="src\scene\entity2d.hpp" />
-    <ClInclude Include="src\scene\gamescene2d.hpp" />
     <ClInclude Include="src\scene\player2d.hpp" />
     <ClInclude Include="src\scene\scene2d.hpp" />
     <ClInclude Include="src\thread\jobsystem.h" />

@@ -19,7 +19,7 @@ namespace heartCore {
 		std::unordered_map<EntityId, std::shared_ptr<Entity2d>> m_objects;
 		Camera2d m_camera;
 		std::shared_ptr<graphics::API::Shader> m_shader;
-		std::shared_ptr<graphics::API::Window> m_window;
+		graphics::API::Window& m_window;
 		
 		graphics::LevelLayer m_sceneLayer;
 		graphics::UILayer m_uiLayer;
@@ -29,7 +29,7 @@ namespace heartCore {
 		EntityId m_nextEntityId = 1;
 		
 	public:
-		Scene2d(graphics::API::Window* window);
+		Scene2d(graphics::API::Window& window);
 		virtual ~Scene2d() = default;
 		Scene2d(const Scene2d&) = delete; 
 		Scene2d& operator=(const Scene2d&) = delete;
