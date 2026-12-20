@@ -41,6 +41,10 @@ namespace heartCore { namespace graphics {
 		m_guiContext.add(element);
 	}
 
+	bool Window::removeGuiElement(const std::shared_ptr<GUIElement>& element) {
+		return m_guiContext.remove(element);
+	}
+
 	bool Window::close()
 	{
 		m_closed = glfwWindowShouldClose(m_window);

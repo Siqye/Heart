@@ -1,14 +1,7 @@
 #pragma once
 #include "scene2d.hpp"
-#include <deque>
 
 namespace heartCore {
-
-	enum class SceneType {
-		Menu,
-		Game,
-		Pause
-	};
 
 	class SceneManager {
 	private:

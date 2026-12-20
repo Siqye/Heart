@@ -1,5 +1,6 @@
 #pragma once
 #include "scene2d.hpp"
+#include "../graphics/API/sprite.hpp"
 #include "../graphics/gui/button.hpp"
 #include "../graphics/API/sprite.hpp"
 
