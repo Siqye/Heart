@@ -11,7 +11,7 @@ namespace heartCore {
 	}
 
 	void MenuScene::onEnter() {
-		m_buttonSprite = std::make_shared<graphics::API::Sprite>(100, 100, 50, 30, std::make_shared<graphics::Texture>("test/buttonTest.png"));
+		m_buttonSprite = std::make_shared<graphics::API::Sprite>(100, 100, 50, 30, std::make_shared<graphics::Texture>("test/textures/buttonTest.png"));
 
 		m_gotoDemo = std::make_shared<graphics::Button>(
 			m_buttonSprite,
