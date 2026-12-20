@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../maths/maths.hpp"
 #include "physlayer.hpp"
 #include <memory>

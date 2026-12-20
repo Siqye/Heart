@@ -32,6 +32,10 @@ namespace heartCore {namespace graphics {
 			m_sprites.push_back(std::move(sprite));
 	}
 
+	bool Layer::remove(const std::shared_ptr<StaticSprite>& sprite) {
+		return std::erase(m_sprites, sprite) != 0;
+	}
+
 	void Layer::render() {
 		if (!m_shader || !m_renderer)
 			return;

@@ -1,6 +1,5 @@
 #pragma once
 #include "scene2d.hpp"
-#include <deque>
 
 namespace heartCore {
 

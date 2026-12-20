@@ -1,5 +1,4 @@
 #include "demoscene.hpp"
-#include "../graphics/API/sprite.hpp"
 
 namespace heartCore {
 
@@ -13,16 +12,20 @@ namespace heartCore {
 	}
 
 	void DemoScene::onEnter() {
-		m_buttonSprite = std::make_shared<graphics::API::Sprite>(100, 100, 50, 30, std::make_shared<graphics::Texture>("test/buttonTest.png"));
+		m_buttonSprite = std::make_shared<graphics::API::Sprite>(150, 130, 50, 30, std::make_shared<graphics::Texture>("test/buttonTest.png"));
 
 		m_gotoMenu = std::make_shared<graphics::Button>(
 			m_buttonSprite,
 			m_reaction
 		);
+
+		m_window.addGuiElement(m_gotoMenu);
+		m_uiLayer.add(m_buttonSprite);
 	}
 
-
 	void DemoScene::onExit() {
+		m_window.removeGuiElement(m_gotoMenu);
+		m_uiLayer.remove(m_buttonSprite);
 		m_buttonSprite.reset();
 		m_gotoMenu.reset();
 	}
@@ -39,5 +42,7 @@ namespace heartCore {
 			m_objects.find(i)->second->update();
 		}
 	}
+
+	void DemoScene::tick() {}
 
 }

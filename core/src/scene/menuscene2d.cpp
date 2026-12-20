@@ -1,5 +1,4 @@
 #include "menuscene2d.hpp"
-#include "../graphics/API/sprite.hpp"
 
 namespace heartCore {
 
@@ -18,9 +17,14 @@ namespace heartCore {
 			m_buttonSprite,
 			m_reaction
 		);
+
+		m_window.addGuiElement(m_gotoDemo);
+		m_uiLayer.add(m_buttonSprite);
 	}
 
 	void MenuScene::onExit() {
+		m_window.removeGuiElement(m_gotoDemo);
+		m_uiLayer.remove(m_buttonSprite);
 		m_buttonSprite.reset();
 		m_gotoDemo.reset();
 	}

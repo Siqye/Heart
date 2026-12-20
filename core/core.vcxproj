@@ -154,6 +154,7 @@
     <ClCompile Include="src\logger\logger.cpp" />
     <ClCompile Include="src\scene\demoscene.cpp" />
     <ClCompile Include="src\scene\menuscene2d.cpp" />
+    <ClCompile Include="src\scene\scenefactory.cpp" />
     <ClCompile Include="src\scene\scenemanager.cpp" />
     <ClCompile Include="src\test.cpp" />
     <ClCompile Include="src\audio\sound.cpp" />
@@ -214,6 +215,7 @@
     <ClInclude Include="src\logger\logger.hpp" />
     <ClInclude Include="src\scene\demoscene.hpp" />
     <ClInclude Include="src\scene\menuscene2d.hpp" />
+    <ClInclude Include="src\scene\scenefactory.hpp" />
     <ClInclude Include="src\scene\scenemanager.hpp" />
     <ClInclude Include="src\test.hpp" />
     <ClInclude Include="src\graphics\API\fontmanager.hpp" />

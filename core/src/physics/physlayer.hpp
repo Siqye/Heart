@@ -1,3 +1,5 @@
+#pragma once
+
 #include <vector>
 #include "colidebox.hpp"
 #include <memory>

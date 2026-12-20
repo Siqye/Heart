@@ -10,23 +10,25 @@ namespace API {
 	}
 	
 	void GUIContext::throwMouseClick(double& x, double& y, int keycode) {
-		for (int i = 0; i < m_elements.size(); i++) {
-			const maths::vec2& position = m_elements[i]->getPosition();
-			const maths::vec2 max = m_elements[i]->getMax();
+		for (const auto& element : m_elements) {
+			const maths::vec2& position = element->getPosition();
+			const maths::vec2 max = element->getMax();
 
 			if (position.x <= x && x < max.x &&
 				position.y <= y && y < max.y) {
-				m_elements[i]->claimClickData(x, y);
-				m_elements[i]->onClick();
+				const auto target = element;
+				target->claimClickData(x, y);
+				target->onClick();
 				return;
 			}
 		}
 	}
 	
 	void GUIContext::throwButtonClick(int keycode) {
-		for (int i = 0; i < m_elements.size(); i++) {
-			if (m_elements[i]->getShortcut() == keycode) {
-				m_elements[i]->onClick();
+		for (const auto& element : m_elements) {
+			if (element->getShortcut() == keycode) {
+				const auto target = element;
+				target->onClick();
 				return;
 			}
 		}
@@ -34,6 +36,10 @@ namespace API {
 
 	void GUIContext::add(std::shared_ptr<GUIElement> element) {
 		m_elements.push_back(element);
+	}
+
+	bool GUIContext::remove(const std::shared_ptr<GUIElement>& element) {
+		return std::erase(m_elements, element) != 0;
 	}
 
 } } }

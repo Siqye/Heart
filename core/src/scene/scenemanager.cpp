@@ -6,7 +6,9 @@ namespace heartCore {
 	{ }
 
 	void SceneManager::requestSwitch(Scene2d* scene) {
-		m_current->onExit();
+		if (m_current)
+			m_current->onExit();
+		
 		m_current = scene;
 	}
 

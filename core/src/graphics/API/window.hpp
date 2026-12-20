@@ -31,6 +31,7 @@ namespace heartCore { namespace graphics {
 		bool isMouseButtonPressed(int button) const;
 		void getMousePosition(double& x, double& y) const;
 		void addGuiElement(std::shared_ptr<GUIElement> element);
+		bool removeGuiElement(const std::shared_ptr<GUIElement>& element);
 
 	private:
 		static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);

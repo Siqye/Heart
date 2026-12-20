@@ -20,6 +20,7 @@ namespace API {
 		void throwButtonClick(int keycode);
 
 		void add(std::shared_ptr<GUIElement> element);
+		bool remove(const std::shared_ptr<GUIElement>& element);
 	};
 
 } } }
