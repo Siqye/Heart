@@ -27,19 +27,22 @@ namespace heartCore {
 			m_buttonSprite,
 			m_reaction
 		);
+
+		m_window.addGuiElement(m_gotoMenu);
+		m_uiLayer.add(m_buttonSprite);
 	}
 
 
 	void DemoScene::onExit() {
+		m_window.removeGuiElement(m_gotoMenu);
+		m_uiLayer.remove(m_buttonSprite);
 		m_buttonSprite.reset();
 		m_gotoMenu.reset();
 	}
 
 	void DemoScene::render() {
-		m_window.clear();
 		m_sceneLayer.render();
 		m_uiLayer.render();
-		m_window.update();
 	}
 
 	void DemoScene::update() {
