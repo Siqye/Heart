@@ -31,10 +31,8 @@ namespace heartCore {
 	}
 
 	void DemoScene::render() {
-		m_window.clear();
 		m_sceneLayer.render();
 		m_uiLayer.render();
-		m_window.update();
 	}
 
 	void DemoScene::update() {
