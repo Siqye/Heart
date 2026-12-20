@@ -62,9 +62,6 @@ namespace heartCore {
 				m_currentAnimation->nextSprite(m_visualisation);
 				m_currentAnimation->play();
 			}
-			else {
-				LOG_WARNING("Animation missing!");
-			}
 		}
 
 		if (m_currentAnimation) {

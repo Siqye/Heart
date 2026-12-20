@@ -70,6 +70,17 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\dependencies\sol\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\dependencies\sol\lib\x64\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>lua-5.4.4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <IncludePath>$(IncludePath)</IncludePath>
     <LibraryPath>..\dependencies\OpenAL\lib;..\dependencies\freetype-gl\lib;..\dependencies\freetype\lib;..\dependencies\FreeImage\lib;..\dependencies\glew\lib;..\dependencies\glfw\lib;$(LibraryPath)</LibraryPath>
@@ -143,6 +154,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\luasys\luascriptsystem.cpp" />
     <ClCompile Include="src\graphics\API\guicontext.cpp" />
     <ClCompile Include="src\graphics\API\guielement.cpp" />
     <ClCompile Include="src\graphics\atlasanimation.cpp" />
@@ -245,6 +257,7 @@
     <ClInclude Include="src\physics\physlayer.hpp" />
     <ClInclude Include="src\scene\camera2d.hpp" />
     <ClInclude Include="src\scene\entity2d.hpp" />
+    <ClInclude Include="src\luasys\luascriptsystem.hpp" />
     <ClInclude Include="src\scene\scene2d.hpp" />
     <ClInclude Include="src\thread\jobsystem.h" />
     <ClInclude Include="src\utils\accumulatedTimer.hpp" />

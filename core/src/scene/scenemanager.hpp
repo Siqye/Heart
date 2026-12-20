@@ -12,7 +12,7 @@ namespace heartCore {
 
 	class SceneManager {
 	private:
-		Scene2d* m_current;
+		Scene2d* m_current = nullptr;
 		graphics::API::Window& m_window;
 	public:
 		SceneManager(graphics::API::Window& window);

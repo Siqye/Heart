@@ -1,5 +1,6 @@
 #include "layer.hpp"
 #include <stdexcept>
+#include <algorithm>
 
 namespace heartCore {namespace graphics {
 	using namespace API;
@@ -30,6 +31,10 @@ namespace heartCore {namespace graphics {
 	void Layer::add(std::shared_ptr<StaticSprite> sprite) {
 		if (sprite)
 			m_sprites.push_back(std::move(sprite));
+	}
+
+	void Layer::remove(const std::shared_ptr<StaticSprite>& sprite) {
+		std::erase(m_sprites, sprite);
 	}
 
 	void Layer::render() {

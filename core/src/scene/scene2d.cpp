@@ -18,6 +18,7 @@ namespace heartCore {
 			LOG_ERROR(std::string("Scene2d requires an entity"))
 		
 		const EntityId id = m_nextEntityId++;
+		m_sceneLayer.add(entity->getVisual());
 		m_objects.emplace(id, std::move(entity));
 		return id;
 	}
@@ -37,6 +38,10 @@ namespace heartCore {
 	}
 
 	bool Scene2d::destroyEntity(EntityId id) {
-		return m_objects.erase(id) != 0;
+		const auto it = m_objects.find(id);
+		if (it == m_objects.end()) return false;
+		m_sceneLayer.remove(it->second->getVisual());
+		m_objects.erase(it);
+		return true;
 	}
 }

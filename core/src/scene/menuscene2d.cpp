@@ -33,8 +33,8 @@ namespace heartCore {
 	}
 	
 	void MenuScene::update() {
-		for (int i = 0; i < m_objects.size(); i++) {
-			m_objects.find(i)->second->update();
+		for (const auto& [id, entity] : m_objects) {
+			entity->update();
 		}
 	}
 
