@@ -3,12 +3,6 @@
 
 namespace heartCore {
 
-	enum class SceneType {
-		Menu,
-		Game,
-		Pause
-	};
-
 	class SceneManager {
 	private:
 		Scene2d* m_current;
