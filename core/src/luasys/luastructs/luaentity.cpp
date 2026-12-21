@@ -16,7 +16,6 @@ namespace heartCore {
         position.y = y;
     }
 
-
     void LuaEntity::setSpeed(float x, float y) {
         if (!std::isfinite(x) || !std::isfinite(y))
             LOG_ERROR("Expected finite coordinates");
@@ -33,6 +32,12 @@ namespace heartCore {
         if (!std::isfinite(weight))
             LOG_ERROR("Expected finite coordinates");
         resolve()->setWeight(weight);
+    }
+
+    void LuaEntity::impulse(float x, float y, float power) {
+        if (!std::isfinite(x) || !std::isfinite(y) || std::isfinite(power))
+            LOG_ERROR("Expected finite coordinates");
+        resolve()->impulse(maths::vec2(x, y), power);
     }
 
     std::tuple<float, float> LuaEntity::getPosition() const {

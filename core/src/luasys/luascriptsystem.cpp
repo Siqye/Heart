@@ -1,6 +1,7 @@
 #include "luascriptsystem.hpp"
 #include "../logger/logger.hpp"
 #include "luastructs/luaentity.hpp"
+#include "luastructs/luainput.hpp"
 #include <cmath>
 #include <tuple>
 
@@ -18,7 +19,15 @@ namespace heartCore {
             "SetSpeed", &LuaEntity::setSpeed,
             "SetWeight", &LuaEntity::setWeight,
             "SetMaxSpeed", &LuaEntity::setMaxSpeed
-            );
+        );
+
+        const LuaInput input(scene.getWindow());
+        auto inputApi = lua.create_named_table("Input");
+        inputApi.set_function("isKeyPressed",
+            [input](int keycode) { return input.isKeyPressed(keycode); });
+        inputApi.set_function("isMouseButtonPressed",
+            [input](int button) { return input.isMouseButtonPressed(button); });
+        inputApi.set_function("getMousePosition", [input]() { return input.getMousePosition(); });
 
         auto api = lua.create_named_table("Scene");
         Scene2d* scenePtr = &scene;
@@ -30,7 +39,6 @@ namespace heartCore {
             [scenePtr](float x, float y, float width, float height, const char* filePath)
             { return LuaEntity::CreateEntityTexture(scenePtr, x, y, width, height, filePath); }
         ));
-
     }
 
     bool LuaScriptSystem::RunFile(const std::string& path) {

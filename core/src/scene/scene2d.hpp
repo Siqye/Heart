@@ -37,6 +37,8 @@ namespace heartCore {
 		virtual void onEnter();
 		virtual void onExit();
 
+		const graphics::API::Window& getWindow() const { return m_window; }
+
 		EntityId addObject(std::shared_ptr<Entity2d> entity);
 		EntityId createEntity(std::shared_ptr<graphics::API::StaticSprite> visual,
 			std::shared_ptr<physics::ColideBox2d> hitBox);

@@ -110,11 +110,11 @@ namespace heartCore { namespace graphics {
 	}
 
 	bool Window::isKeyPressed(int keycode) const {
-		if (keycode >= MAX_KEYS) return false;
+		if (keycode < 0 || keycode >= MAX_KEYS) return false;
 		return m_keyboardArrayKeys[keycode];
 	}
 	bool Window::isMouseButtonPressed(int button) const {
-		if (button >= MAX_MOUSE_BUTTONS) return false;
+		if (button < 0 || button >= MAX_MOUSE_BUTTONS) return false;
 		return m_mouseArrayButtons[button];
 	}
 	void Window::getMousePosition(double& x, double& y) const {
