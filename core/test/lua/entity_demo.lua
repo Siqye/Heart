@@ -1,4 +1,6 @@
-local player = Scene.CreateEntity(10, 10, 20, 20, "test/textures/test1.png")
-player:SetPosition(12, 10) -- Player
+local player = Scene.CreateEntity(10, 10, 2, 2, "test/textures/test1.png")
+player:SetPosition(1, 1) -- Player
+player:SetMaxSpeed(5)
+player:SetSpeed(2,2)
 local x, y = player:GetPosition()
 -- print("Entity position:", x, y)

@@ -14,10 +14,14 @@ namespace heartCore {
         lua.new_usertype<LuaEntity>("Entity", sol::no_constructor,
             "SetPosition", &LuaEntity::setPosition,
             "GetPosition", &LuaEntity::getPosition,
-            "Destroy", &LuaEntity::destroy);
+            "Destroy", &LuaEntity::destroy,
+            "SetSpeed", &LuaEntity::setSpeed,
+            "SetWeight", &LuaEntity::setWeight,
+            "SetMaxSpeed", &LuaEntity::setMaxSpeed
+            );
 
         auto api = lua.create_named_table("Scene");
-        Scene2d* scenePtr = &scene; // 
+        Scene2d* scenePtr = &scene;
         api.set_function("CreateEntity", sol::overload( 
             [scenePtr](float x, float y, float width, float height)
             { return LuaEntity::CreateEntityPos(scenePtr, x, y, width, height); },

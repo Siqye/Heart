@@ -16,6 +16,25 @@ namespace heartCore {
         position.y = y;
     }
 
+
+    void LuaEntity::setSpeed(float x, float y) {
+        if (!std::isfinite(x) || !std::isfinite(y))
+            LOG_ERROR("Expected finite coordinates");
+        resolve()->setSpeed(maths::vec2(x, y));
+    }
+
+    void LuaEntity::setMaxSpeed(float speed) {
+        if (!std::isfinite(speed))
+            LOG_ERROR("Expected finite coordinates");
+        resolve()->setMaxSpeed(speed);
+    }
+
+    void LuaEntity::setWeight(float weight) {
+        if (!std::isfinite(weight))
+            LOG_ERROR("Expected finite coordinates");
+        resolve()->setWeight(weight);
+    }
+
     std::tuple<float, float> LuaEntity::getPosition() const {
         const auto& position = resolve()->getPosition();
         return { position.x, position.y };
@@ -69,5 +88,4 @@ namespace heartCore {
             visual->position, visual->size, 1.0f, 5.0f);
         return LuaEntity{ scene, scene->createEntity(std::move(visual), std::move(box)) };
     }
-
 }

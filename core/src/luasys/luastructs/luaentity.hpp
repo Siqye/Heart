@@ -11,6 +11,9 @@ namespace heartCore {
         std::shared_ptr<Entity2d> resolve() const;
 
         void setPosition(float x, float y);
+        void setSpeed(float x, float y);
+        void setMaxSpeed(float speed);
+        void setWeight(float weight);
 
         std::tuple<float, float> getPosition() const;
 

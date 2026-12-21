@@ -18,10 +18,13 @@ namespace heartCore {
 		if (!m_scripts) {
 			m_scripts = std::make_unique<LuaScriptSystem>();
 			m_scripts->Init(*this);
-			m_scripts->RunFile("test/lua/entity_demo.lua");
+		//	m_scripts->RunFile("test/lua/entity_demo.lua");
 		}
 		m_buttonSprite = std::make_shared<graphics::API::Sprite>(100, 100, 50, 30, std::make_shared<graphics::Texture>("test/textures/buttonTest.png"));
-
+		
+		if (m_scripts)
+			m_scripts->RunFile("test/lua/entity_demo.lua");
+		
 		m_gotoMenu = std::make_shared<graphics::Button>(
 			m_buttonSprite,
 			m_reaction
@@ -35,6 +38,7 @@ namespace heartCore {
 	void DemoScene::onExit() {
 		m_window.removeGuiElement(m_gotoMenu);
 		m_uiLayer.remove(m_buttonSprite);
+		m_objects.clear();
 		m_buttonSprite.reset();
 		m_gotoMenu.reset();
 	}
