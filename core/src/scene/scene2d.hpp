@@ -25,6 +25,8 @@ namespace heartCore {
 		graphics::UILayer m_uiLayer;
 		physics::ColideManager2d m_physManager;
 
+		void renderUi();
+
 	private:
 		EntityId m_nextEntityId = 1;
 		

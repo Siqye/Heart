@@ -1,5 +1,6 @@
 #include "window.hpp"
 #include "../../logger/logger.hpp"
+#include <utility>
 
 namespace heartCore { namespace graphics {
 	namespace API {
@@ -26,13 +27,15 @@ namespace heartCore { namespace graphics {
 
 	void Window::clear() const
 	{
+		int width, height;
+		glfwGetFramebufferSize(m_window, &width, &height);
+		glViewport(0, 0, width, height);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		//glClear(GL_COLOR_BUFFER_BIT);
 	}
 
 	void Window::update() const
 	{
-		glViewport(0, 0, m_width, m_height);
 		glfwSwapBuffers(m_window);
 		glfwPollEvents();
 	}
@@ -73,6 +76,7 @@ namespace heartCore { namespace graphics {
 		glfwSetKeyCallback(m_window, key_callback);
 		glfwSetMouseButtonCallback(m_window, mouse_button_callback);
 		glfwSetCursorPosCallback(m_window, cursor_position_callback);
+		glfwSetScrollCallback(m_window, scroll_callback);
 
 		
 		glfwMakeContextCurrent(m_window);
@@ -100,13 +104,16 @@ namespace heartCore { namespace graphics {
 
 	void Window::mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 	{
+		if (button < 0 || button >= MAX_MOUSE_BUTTONS) return;
+
 		Window* win = (Window*)glfwGetWindowUserPointer(window);
 		win->m_mouseArrayButtons[button] = action != GLFW_RELEASE;
 		if (button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS) return;
 
 		double x, y;
 		glfwGetCursorPos(window, &x, &y);
-		win->m_guiContext.throwMouseClick(x, y, button);
+		if (!win->m_guiContext.throwMouseClick(x, y, button))
+			win->m_unhandledClick = maths::vec2(static_cast<float>(x), static_cast<float>(y));
 	}
 
 	bool Window::isKeyPressed(int keycode) const {
@@ -120,6 +127,25 @@ namespace heartCore { namespace graphics {
 	void Window::getMousePosition(double& x, double& y) const {
 		x = m_mouseX;
 		y = m_mouseY;
+	}
+
+	maths::vec2 Window::getSize() const {
+		int width, height;
+		glfwGetWindowSize(m_window, &width, &height);
+		return {static_cast<float>(width), static_cast<float>(height)};
+	}
+
+	double Window::takeScrollDelta() {
+		return std::exchange(m_scrollDelta, 0.0);
+	}
+
+	std::optional<maths::vec2> Window::takeUnhandledClick() {
+		return std::exchange(m_unhandledClick, std::nullopt);
+	}
+
+	void Window::scroll_callback(GLFWwindow* window, double, double yoffset) {
+		auto* win = static_cast<Window*>(glfwGetWindowUserPointer(window));
+		win->m_scrollDelta += yoffset;
 	}
 
 	void Window::cursor_position_callback(GLFWwindow* window, double xpos, double ypos)

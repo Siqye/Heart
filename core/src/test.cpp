@@ -34,8 +34,7 @@ namespace heartCore {
 	}
 	// 60 times per second
 	void Game::update() {
-		//m_sceneManager.update();
-		m_jobSystem.run([this]() { m_sceneManager.update(); });
+		m_sceneManager.update();
 		ups++;
 	}
 
@@ -52,9 +51,7 @@ namespace heartCore {
 		while (m_window.close()) {
 
 			if (accumulator.ready()) {
-				m_jobSystem.run([this]() {
-					update();
-				});
+				update();
 				accumulator.reset();
 				accumulator.start();
 			}

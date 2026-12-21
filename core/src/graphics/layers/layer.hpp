@@ -20,6 +20,7 @@ namespace heartCore { namespace graphics {
 		void remove(const std::shared_ptr<StaticSprite>& sprite);
 		virtual void render();
 
+		void setProjectionMatrix(const maths::mat4& projection) { m_projectionMatrix = projection; }
 		inline const maths::mat4& getProjectionMatrix() { return m_projectionMatrix;  }
 	};
 } }

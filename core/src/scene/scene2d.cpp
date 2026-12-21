@@ -13,6 +13,16 @@ namespace heartCore {
 	void Scene2d::onEnter() {}
 	void Scene2d::onExit() {}
 
+	void Scene2d::renderUi() {
+		const auto size = m_window.getSize();
+		if (size.x <= 0.0f || size.y <= 0.0f)
+			return;
+
+		m_uiLayer.setProjectionMatrix(maths::mat4::orthographic(
+			0.0f, size.x, 0.0f, size.y, 10.0f, 0.0f));
+		m_uiLayer.render();
+	}
+
 	Scene2d::EntityId Scene2d::addObject(std::shared_ptr<Entity2d> entity) {
 		if (!entity) 
 			LOG_ERROR(std::string("Scene2d requires an entity"))

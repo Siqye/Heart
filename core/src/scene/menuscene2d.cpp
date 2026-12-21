@@ -31,7 +31,7 @@ namespace heartCore {
 	
 	void MenuScene::render() {
 		m_sceneLayer.render();
-		m_uiLayer.render();
+		renderUi();
 	}
 	
 	void MenuScene::update() {

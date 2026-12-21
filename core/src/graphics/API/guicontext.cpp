@@ -9,7 +9,7 @@ namespace API {
 	
 	}
 	
-	void GUIContext::throwMouseClick(double& x, double& y, int keycode) {
+	bool GUIContext::throwMouseClick(double& x, double& y, int keycode) {
 		for (const auto& element : m_elements) {
 			const maths::vec2& position = element->getPosition();
 			const maths::vec2 max = element->getMax();
@@ -19,9 +19,10 @@ namespace API {
 				const auto target = element;
 				target->claimClickData(x, y);
 				target->onClick();
-				return;
+				return true;
 			}
 		}
+		return false;
 	}
 	
 	void GUIContext::throwButtonClick(int keycode) {

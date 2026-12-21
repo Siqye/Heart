@@ -14,7 +14,6 @@
 #include "audio/speaker.hpp"
 #include "physics/physics.hpp"
 #include "scene/entity2d.hpp"
-#include "thread/jobsystem.h"
 #include "graphics/frameanimation.hpp"
 #include "graphics/atlasanimation.hpp"
 #include <memory>
@@ -48,8 +47,6 @@ namespace heartCore {
 		Timer m_timer;
 		const unsigned long long FIXED_TIMESTEP = 1000 / 60;
 		Timer m_deltaTimer;
-
-		threads::JobSystem m_jobSystem;
 
 		// once per second
 		void tick();

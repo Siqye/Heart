@@ -13,6 +13,10 @@ namespace heartCore {
 		std::function<void()> m_reaction;
 		std::shared_ptr<graphics::API::Sprite> m_buttonSprite;
 		std::unique_ptr<LuaScriptSystem> m_scripts;
+		maths::vec2 m_previousCursor;
+		bool m_dragging = false;
+
+		void updateCamera();
 
 	public:
 
