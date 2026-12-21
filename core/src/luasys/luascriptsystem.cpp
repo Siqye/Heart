@@ -30,6 +30,20 @@ namespace heartCore {
         inputApi.set_function("getMousePosition", [input]() { return input.getMousePosition(); });
 
         auto api = lua.create_named_table("Scene");
+        lua.new_enum("SceneType",
+            "Menu", SceneType::Menu,
+            "Game", SceneType::Game,
+            "Pause", SceneType::Pause
+        );
+
+        api.set_function("onEnter", [this](SceneType type, sol::protected_function fn) {
+            m_onEnter.insert_or_assign(type, std::move(fn));
+        });
+
+        api.set_function("onExit", [this](SceneType type, sol::protected_function fn) {
+            m_onEnter.insert_or_assign(type, std::move(fn));
+        });
+
         Scene2d* scenePtr = &scene;
         api.set_function("CreateEntity", sol::overload( 
             [scenePtr](float x, float y, float width, float height)
