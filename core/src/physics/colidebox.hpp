@@ -24,5 +24,10 @@ namespace heartCore { namespace physics {
 		void impulse(maths::vec2 direction, float power);
 
 		void update();
+
+		void setWeight(float weight);
+		void setMaxSpeed(float speed);
+		//void setPosition(maths::vec2 position);
+		void setSpeed(maths::vec2 speed);
 	};
 } }

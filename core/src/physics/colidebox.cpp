@@ -71,4 +71,9 @@ namespace heartCore { namespace physics {
 		this->speed.y -= MEDIUM_DENSITY_FLOAT * speed.y * std::abs(speed.y);
 	}
 
+	void ColideBox2d::setWeight(float weight) { this->weight = std::move(weight); }
+	void ColideBox2d::setMaxSpeed(float speed) { this->maxSpeed = std::move(speed); }
+	//void ColideBox2d::setPosition(maths::vec2 position) { this->min = std::move(position); }
+	void ColideBox2d::setSpeed(maths::vec2 speed) { this->speed = std::move(speed); }
+
 } }

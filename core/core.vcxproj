@@ -164,6 +164,8 @@
     <ClCompile Include="src\graphics\gui\toggle.cpp" />
     <ClCompile Include="src\graphics\layers\uilayer.cpp" />
     <ClCompile Include="src\logger\logger.cpp" />
+    <ClCompile Include="src\luasys\luastructs\luaentity.cpp" />
+    <ClCompile Include="src\luasys\luastructs\luainput.cpp" />
     <ClCompile Include="src\scene\demoscene.cpp" />
     <ClCompile Include="src\scene\menuscene2d.cpp" />
     <ClCompile Include="src\scene\scenefactory.cpp" />
@@ -225,6 +227,11 @@
     <ClInclude Include="src\graphics\gui\toggle.hpp" />
     <ClInclude Include="src\graphics\layers\uilayer.hpp" />
     <ClInclude Include="src\logger\logger.hpp" />
+    <ClInclude Include="src\luasys\luastructs\luaentity.hpp" />
+    <ClInclude Include="src\luasys\luastructs\luainput.hpp" />
+    <ClInclude Include="src\luasys\luastructs\vector2.hpp" />
+    <ClInclude Include="src\luasys\luastructs\vector3.hpp" />
+    <ClInclude Include="src\luasys\luastructs\vector4.hpp" />
     <ClInclude Include="src\scene\demoscene.hpp" />
     <ClInclude Include="src\scene\menuscene2d.hpp" />
     <ClInclude Include="src\scene\scenefactory.hpp" />

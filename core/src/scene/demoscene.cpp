@@ -6,8 +6,7 @@ namespace heartCore {
 
 	DemoScene::DemoScene(graphics::API::Window& window)
 		: Scene2d(window)
-	{
-	}
+	{}
 
 	DemoScene::~DemoScene() = default;
 

@@ -119,4 +119,8 @@ namespace heartCore {
 		}
 	}
 
+	void Entity2d::setSpeed(maths::vec2 speed) { m_hitBox->setSpeed(std::move(speed)); }
+	void Entity2d::setWeight(float weight) { m_hitBox->setWeight(std::move(weight)); }
+	void Entity2d::setMaxSpeed(float speed) { m_hitBox->setMaxSpeed(std::move(speed)); }
+
 }
