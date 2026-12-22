@@ -18,7 +18,7 @@ namespace heartCore {
 	}
 
 	void Camera2d::pan(maths::vec2 screenDelta) {
-		m_position += screenDelta / maths::vec2(m_zoom, m_zoom);
+		m_position += screenDelta / maths::vec2(-m_zoom, m_zoom);
 	}
 
 	void Camera2d::zoom(float factor) {
@@ -40,7 +40,7 @@ namespace heartCore {
 	maths::mat4 Camera2d::projection() const {
 		const maths::vec2 topLeft = screenToWorld({0.0f, 0.0f});
 		const maths::vec2 bottomRight = screenToWorld(m_viewportSize);
-		return maths::mat4::orthographic(bottomRight.x, topLeft.x,
+		return maths::mat4::orthographic(topLeft.x, bottomRight.x,
 			bottomRight.y, topLeft.y, 10.0f, 0.0f);
 	}
 }
