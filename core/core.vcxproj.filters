@@ -439,9 +439,9 @@
     <None Include="ext\shader\basic.vert" />
     <None Include="ext\shader\basic3d.frag" />
     <None Include="ext\shader\basic3d.vert" />
-    <None Include="src\shader\basic.frag" />
-    <None Include="src\shader\basic.vert" />
-    <None Include="src\shader\basic3d.frag" />
-    <None Include="src\shader\basic3d.vert" />
+    <None Include="src\shader\basicFrag.glsl" />
+    <None Include="src\shader\basicVert.glsl" />
+    <None Include="src\shader\basic3dFrag.glsl" />
+    <None Include="src\shader\basic3dVert.glsl" />
   </ItemGroup>
 </Project>
