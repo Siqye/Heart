@@ -73,6 +73,7 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\dependencies\sol\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)src\logger\logger.hpp;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
@@ -166,6 +167,8 @@
     <ClCompile Include="src\logger\logger.cpp" />
     <ClCompile Include="src\luasys\luastructs\luaentity.cpp" />
     <ClCompile Include="src\luasys\luastructs\luainput.cpp" />
+    <ClCompile Include="src\scene\army\army.cpp" />
+    <ClCompile Include="src\scene\army\flange.cpp" />
     <ClCompile Include="src\scene\demoscene.cpp" />
     <ClCompile Include="src\scene\menuscene2d.cpp" />
     <ClCompile Include="src\scene\scenefactory.cpp" />
@@ -232,6 +235,8 @@
     <ClInclude Include="src\luasys\luastructs\vector2.hpp" />
     <ClInclude Include="src\luasys\luastructs\vector3.hpp" />
     <ClInclude Include="src\luasys\luastructs\vector4.hpp" />
+    <ClInclude Include="src\scene\army\army.hpp" />
+    <ClInclude Include="src\scene\army\flange.hpp" />
     <ClInclude Include="src\scene\demoscene.hpp" />
     <ClInclude Include="src\scene\menuscene2d.hpp" />
     <ClInclude Include="src\scene\scenefactory.hpp" />
@@ -271,6 +276,7 @@
     <ClInclude Include="src\thread\jobsystem.h" />
     <ClInclude Include="src\utils\accumulatedTimer.hpp" />
     <ClInclude Include="src\utils\char_loader.h" />
+    <ClInclude Include="src\utils\dice.hpp" />
     <ClInclude Include="src\utils\timer.hpp" />
     <ClInclude Include="src\utils\file_reader.hpp" />
     <ClInclude Include="src\utils\image_loader.hpp" />

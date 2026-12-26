@@ -37,6 +37,11 @@ namespace heartCore {
 		return m_position + (screen - screenCenter) / maths::vec2(m_zoom, m_zoom);
 	}
 
+	maths::vec2 Camera2d::worldToScreen(maths::vec2 world) const {
+		return (world - m_position) * maths::vec2(m_zoom, m_zoom)
+			+ m_viewportSize / maths::vec2(2.0f, 2.0f);
+	}
+
 	maths::mat4 Camera2d::projection() const {
 		const maths::vec2 topLeft = screenToWorld({0.0f, 0.0f});
 		const maths::vec2 bottomRight = screenToWorld(m_viewportSize);

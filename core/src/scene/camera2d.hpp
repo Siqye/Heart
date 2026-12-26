@@ -20,6 +20,7 @@ namespace heartCore {
 
 		// Coordinates start at the top-left, and Y increases downward.
 		maths::vec2 screenToWorld(maths::vec2 screen) const;
+		maths::vec2 worldToScreen(maths::vec2 world) const;
 		maths::mat4 projection() const;
 	};
 }

@@ -26,10 +26,13 @@ namespace heartCore { namespace physics {
 		}
 	}
 
+	bool ColideBox2d::checkAABB(const ColideBox2d& first, const ColideBox2d& second) {
+		return first.min.x < second.max.x && first.max.x > second.min.x && first.min.y < second.max.y && first.max.y > second.min.y;
+	}
+
 	void ColideBox2d::calculateOBB(ColideBox2d& other) {}
 
 	bool ColideBox2d::checkPotential(ColideBox2d& other) {
-		// change magic number to variable or constant
 		if ((this->min.x - POTENTIAL_LENGHT <= other.max.x && this->max.x + POTENTIAL_LENGHT >= other.min.x) &&
 			(this->min.y - POTENTIAL_LENGHT <= other.max.y && this->max.y + POTENTIAL_LENGHT >= other.min.y))
 			return true;

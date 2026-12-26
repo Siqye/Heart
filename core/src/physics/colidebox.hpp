@@ -18,6 +18,8 @@ namespace heartCore { namespace physics {
 
 		ColideBox2d(maths::vec2& position, maths::vec2& size, float weight, float maxSpeed);
 
+		static bool checkAABB(const ColideBox2d& first, const ColideBox2d& second);
+
 		void calculateAABB(ColideBox2d& other);
 		void calculateOBB(ColideBox2d& other);
 		bool checkPotential(ColideBox2d& other);
