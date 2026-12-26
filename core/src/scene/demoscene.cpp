@@ -1,7 +1,9 @@
 #include "demoscene.hpp"
 #include "../graphics/API/sprite.hpp"
+#include "army/army.hpp"
 #include "../luasys/luascriptsystem.hpp"
 #include "../logger/logger.hpp"
+#include <algorithm>
 #include <cmath>
 
 namespace heartCore {
@@ -31,7 +33,7 @@ namespace heartCore {
 	void DemoScene::onEnter() {
 		m_camera = Camera2d({20.0f, 15.0f});
 		m_camera.zoom(20.0f);
-		m_dragging = false;
+		m_dragging = true;
 		m_window.takeScrollDelta();
 		m_window.takeUnhandledClick();
 
@@ -60,6 +62,7 @@ namespace heartCore {
 		m_uiLayer.remove(m_buttonSprite);
 		while (!m_objects.empty())
 			destroyEntity(m_objects.begin()->first);
+		m_selectedEntities.clear();
 		m_buttonSprite.reset();
 		m_gotoMenu.reset();
 	}
@@ -89,16 +92,76 @@ namespace heartCore {
 
 		if (const auto click = m_window.takeUnhandledClick()) {
 			const auto world = m_camera.screenToWorld(*click);
-			LOG_INFO("World click: (" + std::to_string(world.x) + ", " + std::to_string(world.y) + ")");
+			for (const auto& [id, entity] : m_objects) {
+				const auto hitBox = entity->getColideBox();
+				if (!hitBox || world.x < hitBox->min.x || world.x > hitBox->max.x ||
+					world.y < hitBox->min.y || world.y > hitBox->max.y)
+					continue;
+
+				if (std::find(m_selectedEntities.begin(), m_selectedEntities.end(), id) == m_selectedEntities.end())
+					m_selectedEntities.push_back(id);
+				LOG_INFO("Selected entity: " + std::to_string(id));
+				break;
+			}
 		}
 	}
 
 	void DemoScene::update() {
+		const bool spacePressed = m_window.isKeyPressed(GLFW_KEY_SPACE);
+		if (spacePressed && !m_spaceWasPressed)
+			m_paused = !m_paused;
+		m_spaceWasPressed = spacePressed;
+
+		const bool middleMousePressed = m_window.isMouseButtonPressed(GLFW_MOUSE_BUTTON_RIGHT);
+		if (middleMousePressed && !m_middleMouseWasPressed) {
+			double mouseX, mouseY;
+			m_window.getMousePosition(mouseX, mouseY);
+			const float flippedMouseY = m_window.getSize().y - static_cast<float>(mouseY);
+			const auto target = m_camera.screenToWorld(
+				maths::vec2(static_cast<float>(mouseX), flippedMouseY));
+			for (const EntityId id : m_selectedEntities) {
+				if (m_objects.contains(id))
+					m_moveTargets[id] = target;
+			}
+		}
+		m_middleMouseWasPressed = middleMousePressed;
+
 		for (const auto& [id, entity] : m_objects) {
+			if (m_paused && dynamic_cast<Army*>(entity.get()))
+				continue;
+
+			const auto targetIt = m_moveTargets.find(id);
+			if (targetIt != m_moveTargets.end()) {
+				const auto position = entity->getPosition();
+				const auto size = entity->getSize();
+				const maths::vec2 center(position.x + size.x * 0.5f, position.y + size.y * 0.5f);
+				const maths::vec2 offset = targetIt->second - center;
+				const float distance = std::sqrt(offset.x * offset.x + offset.y * offset.y);
+				const auto hitBox = entity->getColideBox();
+				const float maxSpeed = hitBox && hitBox->maxSpeed > 0.0f ? hitBox->maxSpeed : 1.0f;
+
+				if (distance <= 0.01f) {
+					entity->setSpeed(maths::vec2(0.0f, 0.0f));
+					m_moveTargets.erase(targetIt);
+				}
+				else {
+					const float speed = min(maxSpeed, distance);
+					entity->setSpeed(maths::vec2(offset.x / distance * speed, offset.y / distance * speed));
+				}
+			}
 			entity->update();
 		}
 	}
 
-	void DemoScene::tick() {}
+	void DemoScene::dayUpdate() {
+		for (const auto& [id, entity] : m_objects) {
+			entity->tick();
+		}
+	}
+
+	void DemoScene::tick() {
+		if (!m_paused)
+			dayUpdate();
+	}
 
 }
