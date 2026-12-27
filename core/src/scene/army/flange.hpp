@@ -1,5 +1,4 @@
 #pragma once
-#include <cstddef>
 #include <vector>
 
 
@@ -42,7 +41,6 @@ namespace heartCore {
 		ShellType sType = ShellType::NO_SHELL; 
 		CloseCombatDamageType ccType;
 		RangeCombatDamageType rcType; 
-		float health = 100.0f;
 	};
 
 	enum class FlangeMode {
@@ -60,8 +58,8 @@ namespace heartCore {
 
 	public:
 		Flange();
-		//Flange(Flange* left);
-		//Flange(Flange* right);
+		Flange(Flange* left);
+		Flange(Flange* right);
 		Flange(Flange* left, Flange* right);
 		
 		Flange(const Flange&) = delete;
@@ -71,8 +69,8 @@ namespace heartCore {
 
 		static void battle(Flange* attack, Flange* defence);
 
-		//static bool operator==(const Flange& right, const Flange& left) {
-		//	return right.m_right == left.m_right || right.m_left == left.m_left;
-		//}
+		static bool operator==(const Flange& right, const Flange& left) {
+			return right.m_right == left.m_right || right.m_left == left.m_left;
+		}
 	};
 }
