@@ -120,7 +120,7 @@
     <ClCompile Include="src\graphics\API\shader.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="src\graphics\API\sprite.cpp">
+    <ClCompile Include="src\graphics\sprite.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="src\graphics\API\texture.cpp">
@@ -332,7 +332,7 @@
     <ClInclude Include="src\graphics\API\shader.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="src\graphics\API\sprite.hpp">
+    <ClInclude Include="src\graphics\sprite.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="src\graphics\API\staticsprite.hpp">

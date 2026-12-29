@@ -189,7 +189,7 @@
     <ClCompile Include="src\graphics\API\packetrenderer2d.cpp" />
     <ClCompile Include="src\graphics\API\renderer3d.cpp" />
     <ClCompile Include="src\graphics\API\shader.cpp" />
-    <ClCompile Include="src\graphics\API\sprite.cpp" />
+    <ClCompile Include="src\graphics\sprite.cpp" />
     <ClCompile Include="src\graphics\API\texture.cpp" />
     <ClCompile Include="src\graphics\API\window.cpp" />
     <ClCompile Include="src\maths\functions.cpp" />
@@ -257,7 +257,7 @@
     <ClInclude Include="src\graphics\API\packetrenderer2d.hpp" />
     <ClInclude Include="src\graphics\API\renderer3d.hpp" />
     <ClInclude Include="src\graphics\API\shader.hpp" />
-    <ClInclude Include="src\graphics\API\sprite.hpp" />
+    <ClInclude Include="src\graphics\sprite.hpp" />
     <ClInclude Include="src\graphics\API\staticsprite.hpp" />
     <ClInclude Include="src\graphics\API\texture.hpp" />
     <ClInclude Include="src\graphics\API\window.hpp" />
