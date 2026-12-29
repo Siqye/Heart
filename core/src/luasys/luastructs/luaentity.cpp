@@ -56,7 +56,7 @@ namespace heartCore {
             width <= 0 || height <= 0)
             LOG_ERROR("Expected finite coordinates and positive size");
 
-        auto visual = std::make_shared<graphics::API::Sprite>(
+        auto visual = std::make_shared<graphics::Sprite>(
             x, y, width, height, maths::vec4(1, 1, 1, 1));
 
         auto box = std::make_shared<physics::ColideBox2d>(
@@ -70,7 +70,7 @@ namespace heartCore {
             width <= 0 || height <= 0)
             LOG_ERROR("Expected finite coordinates and positive size");
 
-        auto visual = std::make_shared<graphics::API::Sprite>(
+        auto visual = std::make_shared<graphics::Sprite>(
             x, y, width, height, maths::vec4(r, g, b, a));
 
         auto box = std::make_shared<physics::ColideBox2d>(
@@ -86,7 +86,7 @@ namespace heartCore {
 
         auto texture = std::make_shared<graphics::Texture>(filePath);
 
-        auto visual = std::make_shared<graphics::API::Sprite>(
+        auto visual = std::make_shared<graphics::Sprite>(
             x, y, width, height, texture);
 
         auto box = std::make_shared<physics::ColideBox2d>(

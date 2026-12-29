@@ -1,5 +1,5 @@
 #include "demoscene.hpp"
-#include "../graphics/API/sprite.hpp"
+#include "../graphics/sprite.hpp"
 #include "../luasys/luascriptsystem.hpp"
 #include "../logger/logger.hpp"
 #include <cmath>
@@ -53,7 +53,7 @@ namespace heartCore {
 			m_scripts->Init(*this);
 		//	m_scripts->RunFile("test/lua/entity_demo.lua");
 		}
-		m_buttonSprite = std::make_shared<graphics::API::Sprite>(100, 100, 50, 30, std::make_shared<graphics::Texture>("test/textures/buttonTest.png"));
+		m_buttonSprite = std::make_shared<graphics::Sprite>(100, 100, 50, 30, std::make_shared<graphics::Texture>("test/textures/buttonTest.png"));
 		
 		if (m_scripts)
 			m_scripts->RunFile("test/lua/entity_demo.lua");

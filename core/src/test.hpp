@@ -2,7 +2,7 @@
 #include <iostream>
 #include "config.h"
 #include "graphics/API/window.hpp"
-#include "graphics/API/sprite.hpp"
+#include "graphics/sprite.hpp"
 #include "graphics/API/texture.hpp"
 #include "graphics/layers/group.hpp"
 #include "graphics/layers/levellayer.hpp"

@@ -1,6 +1,6 @@
 #pragma once
 #include "../../scene/scene2d.hpp"
-#include "../../graphics/API/sprite.hpp"
+#include "../../graphics/sprite.hpp"
 
 namespace heartCore {
 

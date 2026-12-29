@@ -1,6 +1,6 @@
 #pragma once
 #include "scene2d.hpp"
-#include "../graphics/API/sprite.hpp"
+#include "../graphics/sprite.hpp"
 #include "../graphics/gui/button.hpp"
 #include "gamedate.hpp"
 #include "../utils/accumulatedTimer.hpp"
@@ -18,7 +18,7 @@ namespace heartCore {
 	private:
 		std::shared_ptr<graphics::Button> m_gotoMenu;
 		std::function<void()> m_reaction;
-		std::shared_ptr<graphics::API::Sprite> m_buttonSprite;
+		std::shared_ptr<graphics::Sprite> m_buttonSprite;
 		std::unique_ptr<LuaScriptSystem> m_scripts;
 		maths::vec2 m_previousCursor;
 		GameDate m_date;
