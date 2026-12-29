@@ -146,6 +146,8 @@ namespace heartCore { 	namespace graphics {
 
 	void PacketRenderer::submitText(std::string text, float scale, maths::vec2 position, maths::vec4 col, const std::string& fontName) {
 		std::shared_ptr<Font> font = m_fontManager.getFont(fontName);
+		if (!font)
+			return;
 		texture_atlas_t* textAtlas = font->getAtlas();
 		texture_font_t* textFont = font->getFont();
 		
@@ -193,9 +195,9 @@ namespace heartCore { 	namespace graphics {
 				}
 
 				float x0 = x + glyph->offset_x / scaleX;
-				float y0 = position.y - (glyph->height - glyph->offset_y) / scaleY; //+ //glyph->offset_y / scaleY;
 				float x1 = x0 + glyph->width / scaleX;
-				float y1 = y0 + glyph->height / scaleY;
+				const float y1 = position.y + m_textYSign * glyph->offset_y / scaleY;
+				const float y0 = y1 - m_textYSign * glyph->height / scaleY;
 
 				float s0 = glyph->s0;
 				float t0 = glyph->t0;

@@ -102,7 +102,7 @@
     <ClCompile Include="src\graphics\API\font.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="src\graphics\API\label.cpp">
+    <ClCompile Include="src\graphics\label.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="src\graphics\API\mash3d.cpp">
@@ -169,6 +169,9 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="src\scene\army\flange.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scene\gamedate.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
@@ -308,7 +311,7 @@
     <ClInclude Include="src\graphics\API\font.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="src\graphics\API\label.hpp">
+    <ClInclude Include="src\graphics\label.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="src\graphics\API\mash3d.hpp">
@@ -395,6 +398,9 @@
     <ClInclude Include="src\scene\army\flange.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="src\scene\gamedate.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="test\test.png">
@@ -439,6 +445,45 @@
     <Image Include="test\some.png">
       <Filter>Файлы ресурсов</Filter>
     </Image>
+    <Image Include="test\textures\test5.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\buttonTest.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\checkBoxFalse.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\checkBoxTrue.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\human_idle_test.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\human_walk_animation_test.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\panelTest.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\sliderTest.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\some.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\test1.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\test2.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\test3.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
+    <Image Include="test\textures\test4.png">
+      <Filter>Файлы ресурсов</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <Font Include="test\fonts\arial.ttf" />
@@ -446,6 +491,9 @@
   </ItemGroup>
   <ItemGroup>
     <Media Include="test\win.wav">
+      <Filter>Файлы ресурсов</Filter>
+    </Media>
+    <Media Include="test\sounds\win.wav">
       <Filter>Файлы ресурсов</Filter>
     </Media>
   </ItemGroup>
@@ -458,5 +506,6 @@
     <None Include="src\shader\basicVert.glsl" />
     <None Include="src\shader\basic3dFrag.glsl" />
     <None Include="src\shader\basic3dVert.glsl" />
+    <None Include="test\lua\entity_demo.lua" />
   </ItemGroup>
 </Project>

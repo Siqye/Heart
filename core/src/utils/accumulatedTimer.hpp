@@ -11,6 +11,8 @@ namespace heartCore {
 		Accumulator(double time, TimeUnit unit = TimeUnit::Milliseconds);
 
 		bool ready();
+
+		void setAccumulatorTime(double time, TimeUnit unit = TimeUnit::Milliseconds);
 	};
 }
 
@@ -20,4 +22,9 @@ inline heartCore::Accumulator::Accumulator(double time, TimeUnit unit)
 
 inline bool heartCore::Accumulator::ready() {
 	return elapsed(m_unit) >= m_period;
+}
+
+inline void heartCore::Accumulator::setAccumulatorTime(double time, TimeUnit unit) {
+	m_period = std::move(time);
+	m_unit = std::move(unit);
 }

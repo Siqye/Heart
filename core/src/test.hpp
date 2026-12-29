@@ -7,7 +7,7 @@
 #include "graphics/layers/group.hpp"
 #include "graphics/layers/levellayer.hpp"
 #include "graphics/API/packetrenderer2d.hpp"
-#include "graphics/API/label.hpp"
+#include "graphics/label.hpp"
 #include "graphics/API/fontmanager.hpp"
 #include "audio/sound.hpp"
 #include "audio/wavfile.hpp"

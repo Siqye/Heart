@@ -42,6 +42,7 @@ namespace heartCore {namespace graphics {
 			return;
 		m_shader->bind();
 		m_shader->setUniformMat4f("projection", m_projectionMatrix);
+		m_renderer->setTextYAxisDown(m_projectionMatrix.elements[1 + 1 * 4] < 0.0f);
 		m_renderer->begin();
 
 		for (const auto& sprite : m_sprites)

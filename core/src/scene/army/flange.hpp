@@ -58,8 +58,8 @@ namespace heartCore {
 
 	public:
 		Flange();
-		Flange(Flange* left);
-		Flange(Flange* right);
+		//Flange(Flange* left);
+		//Flange(Flange* right);
 		Flange(Flange* left, Flange* right);
 		
 		Flange(const Flange&) = delete;
@@ -69,8 +69,8 @@ namespace heartCore {
 
 		static void battle(Flange* attack, Flange* defence);
 
-		static bool operator==(const Flange& right, const Flange& left) {
-			return right.m_right == left.m_right || right.m_left == left.m_left;
-		}
+		//bool operator==(const Flange& right, const Flange& left) {
+		//	return right.m_right == left.m_right || right.m_left == left.m_left;
+		//}
 	};
 }
