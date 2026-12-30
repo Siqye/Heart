@@ -10,7 +10,7 @@ namespace heartCore {
 		: Scene2d(window),
 		m_dateLabel(std::make_shared<graphics::Label>("mrazzz", 250, 1000, 100, maths::vec4(1, 1, 1, 1), std::string("arial.ttf"))),
 		m_speedLabel(std::make_shared<graphics::Label>("1", 250, 1000, 130, maths::vec4(1, 1, 1, 1), std::string("RobotoMono.ttf"))),
-		m_date(1000y / std::chrono::January / 1d),
+		m_date(1432y / std::chrono::January / 1d),
 		m_paused(false),
 		m_beforePause(true),
 		m_beforeAddSpeed(true),
@@ -22,9 +22,9 @@ namespace heartCore {
 		using maths::vec4;
 
 		m_dayTimeStepSpeed.push_back(1000);
-		m_dayTimeStepSpeed.push_back(800);
-		m_dayTimeStepSpeed.push_back(500);
-		m_dayTimeStepSpeed.push_back(200);
+		m_dayTimeStepSpeed.push_back(600);
+		m_dayTimeStepSpeed.push_back(300);
+		m_dayTimeStepSpeed.push_back(100);
 		m_dayTimeStepSpeed.push_back(0);
 
 		// Static regions make it easy to see what the camera is doing.
