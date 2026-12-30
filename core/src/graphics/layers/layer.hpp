@@ -17,8 +17,10 @@ namespace heartCore { namespace graphics {
 		Layer(std::shared_ptr<Shader> shader, std::shared_ptr<Renderer2D> renderer, maths::mat4 projectionMatrix);
 		~Layer();
 		virtual void add(std::shared_ptr<StaticSprite> sprite);
+		void remove(const std::shared_ptr<StaticSprite>& sprite);
 		virtual void render();
 
+		void setProjectionMatrix(const maths::mat4& projection) { m_projectionMatrix = projection; }
 		inline const maths::mat4& getProjectionMatrix() { return m_projectionMatrix;  }
 	};
 } }

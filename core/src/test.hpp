@@ -2,26 +2,29 @@
 #include <iostream>
 #include "config.h"
 #include "graphics/API/window.hpp"
-#include "graphics/API/sprite.hpp"
+#include "graphics/sprite.hpp"
 #include "graphics/API/texture.hpp"
 #include "graphics/layers/group.hpp"
 #include "graphics/layers/levellayer.hpp"
 #include "graphics/API/packetrenderer2d.hpp"
-#include "graphics/API/label.hpp"
+#include "graphics/label.hpp"
 #include "graphics/API/fontmanager.hpp"
 #include "audio/sound.hpp"
 #include "audio/wavfile.hpp"
 #include "audio/speaker.hpp"
 #include "physics/physics.hpp"
 #include "scene/entity2d.hpp"
-#include "thread/jobsystem.h"
 #include "graphics/frameanimation.hpp"
 #include "graphics/atlasanimation.hpp"
 #include <memory>
 #include "utils/accumulatedTimer.hpp"
 #include "graphics/layers/uilayer.hpp"
 #include "graphics/gui/button.hpp"
-#include 
+#include "graphics/gui/toggle.hpp"
+#include "graphics/gui/slider.hpp"
+#include "scene/scenemanager.hpp"
+#include "scene/menuscene2d.hpp"
+#include "scene/demoscene.hpp"
 
 using namespace heartCore;
 using namespace graphics;
@@ -32,32 +35,18 @@ using namespace physics;
 namespace heartCore {
 	class Game {
 	private:
-		std::unique_ptr<Window> m_window;
-		std::shared_ptr<Shader> m_shader;
-		LevelLayer m_mainGameLayer;
-		UILayer m_uiLayer;
-		ColideManager2d m_physManager;
-		std::shared_ptr<Label> fpsLabel;
+		Window m_window;
 
-		std::shared_ptr<Sprite> m_buttonSprite;
+		SceneManager m_sceneManager;
+		std::unique_ptr<MenuScene> m_menuScene;
+		std::unique_ptr<DemoScene> m_demoScene;
 
-		std::shared_ptr<Sprite> m_playerSprite;
-		std::shared_ptr<Sprite> m_huesosSprite;
-
-		std::shared_ptr<ColideBox2d> m_huesosBox;
-		std::shared_ptr<ColideBox2d> m_playerBox;
-
-		Entity2d m_player;
-		Entity2d m_huesos;
 		int ups = 0;
 		int fps = 0;
-		std::shared_ptr<Label> upsLabel;
-
+		
 		Timer m_timer;
 		const unsigned long long FIXED_TIMESTEP = 1000 / 60;
 		Timer m_deltaTimer;
-
-		threads::JobSystem m_jobSystem;
 
 		// once per second
 		void tick();
