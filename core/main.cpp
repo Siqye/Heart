@@ -13,17 +13,18 @@ int main()
 
 #else
 
-#include "src/graphics/window.hpp"
-#include "src/graphics/renderer3d.hpp"
-#include "src/graphics/shader.hpp"
+#include "src/graphics/API/window.hpp"
+#include "src/graphics/API/renderer3d.hpp"
+#include "src/graphics/API/shader.hpp"
 
 using namespace heartCore;
 using namespace graphics;
+using namespace API;
 
 int main() {
 	Window window(800, 600, "3dtest");
 
-	Shader shader("src/shader/basic3d.vert", "src/shader/basic3d.frag");
+	Shader shader("src/shader/basic3dVert.glsl", "src/shader/basic3dFrag.glsl");
 
 	shader.bind();
 	shader.setUniformMat4f("projection", maths::mat4::perspective(90, 4.0f / 3.0f, 0.1f, 50.0f));
