@@ -21,6 +21,7 @@ namespace heartCore { namespace graphics {
 		const maths::mat4* m_transformBack;
 
 		FontManager m_fontManager;
+		float m_textYSign = 1.0f;
 	public:
 		Renderer2D() {}
 		~Renderer2D() {}
@@ -39,6 +40,7 @@ namespace heartCore { namespace graphics {
 		}
 
 		virtual void begin() {}
+		void setTextYAxisDown(bool yAxisDown) { m_textYSign = yAxisDown ? -1.0f : 1.0f; }
 		virtual void submit(const StaticSprite* sprite) = 0;
 		virtual void submitText(std::string text, float scale, maths::vec2 position, maths::vec4 col, const std::string& font) = 0;
 		virtual void end() {}

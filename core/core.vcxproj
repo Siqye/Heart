@@ -70,6 +70,18 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\dependencies\sol\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>$(ProjectDir)src\logger\logger.hpp;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\dependencies\sol\lib\x64\$(Configuration);$(ProjectDir)..\dependencies\sol\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>lua-5.4.4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <IncludePath>$(IncludePath)</IncludePath>
     <LibraryPath>..\dependencies\OpenAL\lib;..\dependencies\freetype-gl\lib;..\dependencies\freetype\lib;..\dependencies\FreeImage\lib;..\dependencies\glew\lib;..\dependencies\glfw\lib;$(LibraryPath)</LibraryPath>
@@ -143,6 +155,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\luasys\luascriptsystem.cpp" />
     <ClCompile Include="src\graphics\API\guicontext.cpp" />
     <ClCompile Include="src\graphics\API\guielement.cpp" />
     <ClCompile Include="src\graphics\atlasanimation.cpp" />
@@ -152,13 +165,22 @@
     <ClCompile Include="src\graphics\gui\toggle.cpp" />
     <ClCompile Include="src\graphics\layers\uilayer.cpp" />
     <ClCompile Include="src\logger\logger.cpp" />
+    <ClCompile Include="src\luasys\luastructs\luaentity.cpp" />
+    <ClCompile Include="src\luasys\luastructs\luainput.cpp" />
+    <ClCompile Include="src\scene\army\army.cpp" />
+    <ClCompile Include="src\scene\army\flange.cpp" />
+    <ClCompile Include="src\scene\gamedate.cpp" />
+    <ClCompile Include="src\scene\demoscene.cpp" />
+    <ClCompile Include="src\scene\menuscene2d.cpp" />
+    <ClCompile Include="src\scene\scenefactory.cpp" />
+    <ClCompile Include="src\scene\scenemanager.cpp" />
     <ClCompile Include="src\test.cpp" />
     <ClCompile Include="src\audio\sound.cpp" />
     <ClCompile Include="src\audio\speaker.cpp" />
     <ClCompile Include="src\audio\wavfile.cpp" />
     <ClCompile Include="src\graphics\API\fontmanager.cpp" />
     <ClCompile Include="src\graphics\API\font.cpp" />
-    <ClCompile Include="src\graphics\API\label.cpp" />
+    <ClCompile Include="src\graphics\label.cpp" />
     <ClCompile Include="src\graphics\layers\group.cpp" />
     <ClCompile Include="src\graphics\layers\layer.cpp" />
     <ClCompile Include="src\graphics\layers\levellayer.cpp" />
@@ -167,7 +189,7 @@
     <ClCompile Include="src\graphics\API\packetrenderer2d.cpp" />
     <ClCompile Include="src\graphics\API\renderer3d.cpp" />
     <ClCompile Include="src\graphics\API\shader.cpp" />
-    <ClCompile Include="src\graphics\API\sprite.cpp" />
+    <ClCompile Include="src\graphics\sprite.cpp" />
     <ClCompile Include="src\graphics\API\texture.cpp" />
     <ClCompile Include="src\graphics\API\window.cpp" />
     <ClCompile Include="src\maths\functions.cpp" />
@@ -180,8 +202,6 @@
     <ClCompile Include="src\physics\physlayer.cpp" />
     <ClCompile Include="src\scene\camera2d.cpp" />
     <ClCompile Include="src\scene\entity2d.cpp" />
-    <ClCompile Include="src\scene\gamescene2d.cpp" />
-    <ClCompile Include="src\scene\player2d.cpp" />
     <ClCompile Include="src\scene\scene2d.cpp" />
     <ClCompile Include="src\thread\jobsystem.cpp" />
     <ClCompile Include="src\utils\file_reader.cpp" />
@@ -211,11 +231,23 @@
     <ClInclude Include="src\graphics\gui\toggle.hpp" />
     <ClInclude Include="src\graphics\layers\uilayer.hpp" />
     <ClInclude Include="src\logger\logger.hpp" />
+    <ClInclude Include="src\luasys\luastructs\luaentity.hpp" />
+    <ClInclude Include="src\luasys\luastructs\luainput.hpp" />
+    <ClInclude Include="src\luasys\luastructs\vector2.hpp" />
+    <ClInclude Include="src\luasys\luastructs\vector3.hpp" />
+    <ClInclude Include="src\luasys\luastructs\vector4.hpp" />
+    <ClInclude Include="src\scene\army\army.hpp" />
+    <ClInclude Include="src\scene\army\flange.hpp" />
+    <ClInclude Include="src\scene\demoscene.hpp" />
+    <ClInclude Include="src\scene\gamedate.hpp" />
+    <ClInclude Include="src\scene\menuscene2d.hpp" />
+    <ClInclude Include="src\scene\scenefactory.hpp" />
+    <ClInclude Include="src\scene\scenemanager.hpp" />
     <ClInclude Include="src\test.hpp" />
     <ClInclude Include="src\graphics\API\fontmanager.hpp" />
     <ClInclude Include="src\graphics\API\font.hpp" />
     <ClInclude Include="src\graphics\animation.hpp" />
-    <ClInclude Include="src\graphics\API\label.hpp" />
+    <ClInclude Include="src\graphics\label.hpp" />
     <ClInclude Include="src\graphics\layers\group.hpp" />
     <ClInclude Include="src\graphics\layers\layer.hpp" />
     <ClInclude Include="src\graphics\layers\levellayer.hpp" />
@@ -225,7 +257,7 @@
     <ClInclude Include="src\graphics\API\packetrenderer2d.hpp" />
     <ClInclude Include="src\graphics\API\renderer3d.hpp" />
     <ClInclude Include="src\graphics\API\shader.hpp" />
-    <ClInclude Include="src\graphics\API\sprite.hpp" />
+    <ClInclude Include="src\graphics\sprite.hpp" />
     <ClInclude Include="src\graphics\API\staticsprite.hpp" />
     <ClInclude Include="src\graphics\API\texture.hpp" />
     <ClInclude Include="src\graphics\API\window.hpp" />
@@ -241,12 +273,12 @@
     <ClInclude Include="src\physics\physlayer.hpp" />
     <ClInclude Include="src\scene\camera2d.hpp" />
     <ClInclude Include="src\scene\entity2d.hpp" />
-    <ClInclude Include="src\scene\gamescene2d.hpp" />
-    <ClInclude Include="src\scene\player2d.hpp" />
+    <ClInclude Include="src\luasys\luascriptsystem.hpp" />
     <ClInclude Include="src\scene\scene2d.hpp" />
     <ClInclude Include="src\thread\jobsystem.h" />
     <ClInclude Include="src\utils\accumulatedTimer.hpp" />
     <ClInclude Include="src\utils\char_loader.h" />
+    <ClInclude Include="src\utils\dice.hpp" />
     <ClInclude Include="src\utils\timer.hpp" />
     <ClInclude Include="src\utils\file_reader.hpp" />
     <ClInclude Include="src\utils\image_loader.hpp" />
@@ -254,30 +286,52 @@
     <ClInclude Include="src\utils\sound_data_reader.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="test\buttonTest.png" />
+    <Image Include="test\checkBoxFalse.png" />
+    <Image Include="test\checkBoxTrue.png" />
+    <Image Include="test\human_idle_test.png" />
+    <Image Include="test\human_walk_animation_test.png" />
+    <Image Include="test\panelTest.png" />
+    <Image Include="test\sliderTest.png" />
+    <Image Include="test\some.png" />
     <Image Include="test\test.png" />
     <Image Include="test\test1.png" />
     <Image Include="test\test2.png" />
     <Image Include="test\test3.png" />
     <Image Include="test\test4.png" />
     <Image Include="test\test5.png" />
+    <Image Include="test\textures\buttonTest.png" />
+    <Image Include="test\textures\checkBoxFalse.png" />
+    <Image Include="test\textures\checkBoxTrue.png" />
+    <Image Include="test\textures\human_idle_test.png" />
+    <Image Include="test\textures\human_walk_animation_test.png" />
+    <Image Include="test\textures\panelTest.png" />
+    <Image Include="test\textures\sliderTest.png" />
+    <Image Include="test\textures\some.png" />
+    <Image Include="test\textures\test1.png" />
+    <Image Include="test\textures\test2.png" />
+    <Image Include="test\textures\test3.png" />
+    <Image Include="test\textures\test4.png" />
+    <Image Include="test\textures\test5.png" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="test\fonts\arial.ttf" />
     <Font Include="test\fonts\RobotoMono.ttf" />
   </ItemGroup>
   <ItemGroup>
-    <Media Include="radecky.wav" />
-    <Media Include="sound.wav" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="ext\shader\basic.frag" />
     <None Include="ext\shader\basic.vert" />
     <None Include="ext\shader\basic3d.frag" />
     <None Include="ext\shader\basic3d.vert" />
-    <None Include="src\shader\basic.frag" />
-    <None Include="src\shader\basic.vert" />
-    <None Include="src\shader\basic3d.frag" />
-    <None Include="src\shader\basic3d.vert" />
+    <None Include="src\shader\basicFrag.glsl" />
+    <None Include="src\shader\basicVert.glsl" />
+    <None Include="src\shader\basic3dFrag.glsl" />
+    <None Include="src\shader\basic3dVert.glsl" />
+    <None Include="test\lua\entity_demo.lua" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="test\sounds\win.wav" />
+    <Media Include="test\win.wav" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

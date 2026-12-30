@@ -62,9 +62,6 @@ namespace heartCore {
 				m_currentAnimation->nextSprite(m_visualisation);
 				m_currentAnimation->play();
 			}
-			else {
-				LOG_WARNING("Animation missing!");
-			}
 		}
 
 		if (m_currentAnimation) {
@@ -121,5 +118,9 @@ namespace heartCore {
 			m_visualisation->stopAnimation();
 		}
 	}
+
+	void Entity2d::setSpeed(maths::vec2 speed) { m_hitBox->setSpeed(std::move(speed)); }
+	void Entity2d::setWeight(float weight) { m_hitBox->setWeight(std::move(weight)); }
+	void Entity2d::setMaxSpeed(float speed) { m_hitBox->setMaxSpeed(std::move(speed)); }
 
 }

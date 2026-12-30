@@ -1,5 +1,6 @@
 #include "layer.hpp"
 #include <stdexcept>
+#include <algorithm>
 
 namespace heartCore {namespace graphics {
 	using namespace API;
@@ -32,11 +33,16 @@ namespace heartCore {namespace graphics {
 			m_sprites.push_back(std::move(sprite));
 	}
 
+	void Layer::remove(const std::shared_ptr<StaticSprite>& sprite) {
+		std::erase(m_sprites, sprite);
+	}
+
 	void Layer::render() {
 		if (!m_shader || !m_renderer)
 			return;
 		m_shader->bind();
 		m_shader->setUniformMat4f("projection", m_projectionMatrix);
+		m_renderer->setTextYAxisDown(m_projectionMatrix.elements[1 + 1 * 4] < 0.0f);
 		m_renderer->begin();
 
 		for (const auto& sprite : m_sprites)

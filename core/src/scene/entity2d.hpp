@@ -11,16 +11,7 @@ enum class EntityState {
 	ATTACK,
 	JUMP,
 	RUN,
-	SNEAK,
-
-	CUSTOM_STATE1,
-	CUSTOM_STATE2,
-	CUSTOM_STATE3,
-	CUSTOM_STATE4,
-	CUSTOM_STATE5,
-	CUSTOM_STATE6,
-	CUSTOM_STATE7,
-	CUSTOM_STATE8
+	SNEAK
 };
 
 struct EntityStateHash {
@@ -56,7 +47,6 @@ namespace heartCore {
 		std::shared_ptr<graphics::Animation> m_currentAnimation;
 		std::shared_ptr<graphics::API::Texture> m_textureBeforeAnimation;
 
-
 		std::shared_ptr<graphics::API::StaticSprite> m_visualisation;
 		std::shared_ptr<physics::ColideBox2d> m_hitBox;
 
@@ -78,6 +68,10 @@ namespace heartCore {
 
 		void startAnimation();
 		void stopAnimation();
+
+		void setSpeed(maths::vec2 speed);
+		void setWeight(float weight);
+		void setMaxSpeed(float speed);
 
 		maths::vec2& getPosition() { return m_position; }
 		maths::vec2& getSize() { return m_size; }

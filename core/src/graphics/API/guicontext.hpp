@@ -16,10 +16,11 @@ namespace API {
 		~GUIContext() = default;
 
 		void update();
-		void throwMouseClick(double& x, double& y, int keycode);
+		bool throwMouseClick(double& x, double& y, int keycode);
 		void throwButtonClick(int keycode);
 
 		void add(std::shared_ptr<GUIElement> element);
+		bool remove(const std::shared_ptr<GUIElement>& element);
 	};
 
 } } }
